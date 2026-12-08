@@ -2,8 +2,12 @@ import { NextRequest, NextResponse } from "next/server";
 import crypto from "crypto";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
+import { rateLimit, getIp } from "@/lib/rate-limit";
 
 export async function POST(req: NextRequest) {
+  if (!(await rateLimit(getIp(req), 20, 15 * 60))) {
+    return NextResponse.json({ error: "Trop de tentatives. Réessayez plus tard." }, { status: 429 });
+  }
   const { token, password } = await req.json();
   if (!token || !password) return NextResponse.json({ error: "Champs manquants" }, { status: 400 });
 

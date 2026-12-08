@@ -26,7 +26,7 @@ const TEMPLATES: { id: string; label: string; subject: string; body: string; cta
     subject: "Une nouvelle institution vient de rejoindre Educ-Connect",
     body: "Une nouvelle institution vient de rejoindre Educ-Connect et propose des stages dans le secteur social.\n\nDécouvrez-la et voyez si elle correspond à votre parcours.",
     ctaLabel: "Découvrir les institutions",
-    ctaUrl: "/institutions",
+    ctaUrl: "/student",
     audiences: ["STUDENT", "PROFESSIONAL"],
     incompleteOnly: false,
   },
@@ -48,7 +48,9 @@ const CTA_PRESETS = [
   { value: "/student/profile", label: "Profil étudiant" },
   { value: "/professional/profile", label: "Profil chercheur d'emploi" },
   { value: "/institution", label: "Espace institution" },
-  { value: "/institutions", label: "Liste des institutions" },
+  { value: "/student", label: "Liste des stages (institutions)" },
+  { value: "/emploi", label: "Offres d'emploi" },
+  { value: "/institutions-accueil", label: "Présentation pour les institutions" },
   { value: "/", label: "Accueil" },
 ];
 

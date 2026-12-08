@@ -99,7 +99,7 @@ function InstitutionPageContent() {
                 { href: "/institution/dashboard", label: "📊 Tableau de bord" },
                 { href: "/institution/applications", label: "💬 Candidatures" },
                 { href: "/institution/membership", label: "⭐ Abonnement" },
-                { href: "/institution/billing", label: "💳 Facturation" },
+                { href: "/institution/membership", label: "💳 Facturation" },
               ].map(l => (
                 <Link key={l.href} href={l.href} className="flex items-center text-sm text-stone-600 hover:text-sky-600 hover:bg-sky-50 px-3 py-2 rounded-xl transition-colors">
                   {l.label}
