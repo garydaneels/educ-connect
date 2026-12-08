@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { UsersPanel } from "@/components/admin/UsersPanel";
+import { AnnouncementsPanel } from "@/components/admin/AnnouncementsPanel";
 
 /* ── Types ─────────────────────────────────────────────────────────────── */
 interface Subscription {
@@ -73,7 +74,7 @@ export default function AdminPage() {
   const router = useRouter();
   const user = session?.user as { role?: string } | undefined;
 
-  const [tab, setTab] = useState<"institutions" | "subscriptions" | "addon-requests" | "students" | "professionals">("institutions");
+  const [tab, setTab] = useState<"institutions" | "subscriptions" | "addon-requests" | "students" | "professionals" | "emails">("institutions");
   const [subscriptions, setSubscriptions] = useState<Subscription[]>([]);
   const [institutions, setInstitutions] = useState<InstitutionAdmin[]>([]);
   const [addonRequests, setAddonRequests] = useState<any[]>([]);
@@ -129,7 +130,7 @@ export default function AdminPage() {
   // Ouvre l'onglet demandé dans l'URL (ex. retour depuis une fiche utilisateur)
   useEffect(() => {
     const t = new URLSearchParams(window.location.search).get("tab");
-    if (t === "students" || t === "professionals") setTab(t);
+    if (t === "students" || t === "professionals" || t === "emails") setTab(t);
   }, []);
 
   useEffect(() => {
@@ -519,6 +520,7 @@ export default function AdminPage() {
           <>
             <button onClick={() => setTab("students")} className={`shrink-0 text-xs px-3 py-2 rounded-lg font-medium ${tab === "students" ? "bg-stone-900 text-white" : "text-stone-600 hover:bg-stone-100"}`}>🎓 Étudiants</button>
             <button onClick={() => setTab("professionals")} className={`shrink-0 text-xs px-3 py-2 rounded-lg font-medium ${tab === "professionals" ? "bg-stone-900 text-white" : "text-stone-600 hover:bg-stone-100"}`}>💼 Chercheurs d'emploi</button>
+            <button onClick={() => setTab("emails")} className={`shrink-0 text-xs px-3 py-2 rounded-lg font-medium ${tab === "emails" ? "bg-stone-900 text-white" : "text-stone-600 hover:bg-stone-100"}`}>📣 Emails</button>
             <Link href="/admin/statistiques" className="shrink-0 text-xs px-3 py-2 rounded-lg font-medium text-stone-600 hover:bg-stone-100">📈 Statistiques</Link>
           </>
         )}
@@ -567,6 +569,10 @@ export default function AdminPage() {
                   className={`w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium transition-colors flex items-center gap-2.5 ${tab === "professionals" ? "bg-stone-900 text-white" : "text-stone-600 hover:bg-stone-50"}`}>
                   <span>💼</span> Chercheurs d'emploi
                 </button>
+                <button onClick={() => setTab("emails")}
+                  className={`w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium transition-colors flex items-center gap-2.5 ${tab === "emails" ? "bg-stone-900 text-white" : "text-stone-600 hover:bg-stone-50"}`}>
+                  <span>📣</span> Emails
+                </button>
                 <Link href="/admin/statistiques"
                   className="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium transition-colors flex items-center gap-2.5 text-stone-600 hover:bg-stone-50">
                   <span>📈</span> Statistiques
@@ -614,6 +620,8 @@ export default function AdminPage() {
         <main className="flex-1 p-4 md:p-6 overflow-y-auto">
 
           {/* ── Onglets Étudiants / Chercheurs d'emploi ─────────────────── */}
+          {tab === "emails" && user?.role === "ADMIN" && <AnnouncementsPanel />}
+
           {(tab === "students" || tab === "professionals") && user?.role === "ADMIN" && (
             <UsersPanel key={tab} role={tab === "students" ? "STUDENT" : "PROFESSIONAL"} />
           )}

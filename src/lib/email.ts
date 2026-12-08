@@ -652,3 +652,8 @@ export async function sendContactFormConfirmation(to: string, name: string) {
     await trackEmail(to, "Merci pour votre message — Educ-Connect", result.data.id);
   }
 }
+
+// Gabarit HTML de la marque, réutilisé pour les annonces envoyées depuis l'administration
+export function brandedEmail(content: string, title: string) {
+  return base(content, title);
+}

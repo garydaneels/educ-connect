@@ -26,6 +26,7 @@ model User {
   emailScheduleUpdate      Boolean @default(true)
   emailNewApplication      Boolean @default(true)
   emailUnavailability      Boolean @default(true)
+  emailAnnouncements       Boolean @default(true) // annonces et conseils de la plateforme (désactivable via le lien de désabonnement)
 
   institution         Institution?
   studentProfile      StudentProfile?
