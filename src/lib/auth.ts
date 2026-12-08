@@ -40,6 +40,9 @@ export const authOptions: NextAuthOptions = {
             return null;
           }
 
+          // Journal de connexion pour les statistiques admin (ne bloque jamais la connexion)
+          await prisma.loginEvent.create({ data: { userId: user.id } }).catch(() => {});
+
           return { id: user.id, name: user.name, email: user.email, role: user.role };
         } catch (error) {
           return null;

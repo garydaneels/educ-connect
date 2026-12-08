@@ -4,6 +4,7 @@ import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
+import { UsersPanel } from "@/components/admin/UsersPanel";
 
 /* ── Types ─────────────────────────────────────────────────────────────── */
 interface Subscription {
@@ -72,7 +73,7 @@ export default function AdminPage() {
   const router = useRouter();
   const user = session?.user as { role?: string } | undefined;
 
-  const [tab, setTab] = useState<"institutions" | "subscriptions" | "addon-requests">("institutions");
+  const [tab, setTab] = useState<"institutions" | "subscriptions" | "addon-requests" | "students" | "professionals">("institutions");
   const [subscriptions, setSubscriptions] = useState<Subscription[]>([]);
   const [institutions, setInstitutions] = useState<InstitutionAdmin[]>([]);
   const [addonRequests, setAddonRequests] = useState<any[]>([]);
@@ -124,6 +125,12 @@ export default function AdminPage() {
   const [editContactEmail, setEditContactEmail] = useState("");
   const [editWebsite, setEditWebsite] = useState("");
   const [editNewCode, setEditNewCode] = useState("");
+
+  // Ouvre l'onglet demandé dans l'URL (ex. retour depuis une fiche utilisateur)
+  useEffect(() => {
+    const t = new URLSearchParams(window.location.search).get("tab");
+    if (t === "students" || t === "professionals") setTab(t);
+  }, []);
 
   useEffect(() => {
     if (status === "unauthenticated") router.push("/login");
@@ -508,6 +515,13 @@ export default function AdminPage() {
             <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">{addonRequests.length}</span>
           )}
         </button>
+        {user?.role === "ADMIN" && (
+          <>
+            <button onClick={() => setTab("students")} className={`shrink-0 text-xs px-3 py-2 rounded-lg font-medium ${tab === "students" ? "bg-stone-900 text-white" : "text-stone-600 hover:bg-stone-100"}`}>🎓 Étudiants</button>
+            <button onClick={() => setTab("professionals")} className={`shrink-0 text-xs px-3 py-2 rounded-lg font-medium ${tab === "professionals" ? "bg-stone-900 text-white" : "text-stone-600 hover:bg-stone-100"}`}>💼 Chercheurs d'emploi</button>
+            <Link href="/admin/statistiques" className="shrink-0 text-xs px-3 py-2 rounded-lg font-medium text-stone-600 hover:bg-stone-100">📈 Statistiques</Link>
+          </>
+        )}
         <Link href="/admin/finances" className="shrink-0 text-xs px-3 py-2 rounded-lg font-medium text-stone-600 hover:bg-stone-100">📊 Finances</Link>
         <Link href="/admin/config" className="shrink-0 text-xs px-3 py-2 rounded-lg font-medium text-stone-600 hover:bg-stone-100">⚙️ Config</Link>
       </div>
@@ -543,6 +557,22 @@ export default function AdminPage() {
                 <span className="ml-auto text-xs bg-red-500 text-white px-1.5 py-0.5 rounded-md">{addonRequests.length}</span>
               )}
             </button>
+            {user?.role === "ADMIN" && (
+              <>
+                <button onClick={() => setTab("students")}
+                  className={`w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium transition-colors flex items-center gap-2.5 ${tab === "students" ? "bg-stone-900 text-white" : "text-stone-600 hover:bg-stone-50"}`}>
+                  <span>🎓</span> Étudiants
+                </button>
+                <button onClick={() => setTab("professionals")}
+                  className={`w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium transition-colors flex items-center gap-2.5 ${tab === "professionals" ? "bg-stone-900 text-white" : "text-stone-600 hover:bg-stone-50"}`}>
+                  <span>💼</span> Chercheurs d'emploi
+                </button>
+                <Link href="/admin/statistiques"
+                  className="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium transition-colors flex items-center gap-2.5 text-stone-600 hover:bg-stone-50">
+                  <span>📈</span> Statistiques
+                </Link>
+              </>
+            )}
             <Link href="/admin/finances"
               className="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium transition-colors flex items-center gap-2.5 text-stone-600 hover:bg-stone-50">
               <span>📊</span> Finances
@@ -582,6 +612,11 @@ export default function AdminPage() {
 
         {/* Contenu principal */}
         <main className="flex-1 p-4 md:p-6 overflow-y-auto">
+
+          {/* ── Onglets Étudiants / Chercheurs d'emploi ─────────────────── */}
+          {(tab === "students" || tab === "professionals") && user?.role === "ADMIN" && (
+            <UsersPanel key={tab} role={tab === "students" ? "STUDENT" : "PROFESSIONAL"} />
+          )}
 
           {/* ── Onglet Institutions ─────────────────────────────────────── */}
           {tab === "institutions" && (

@@ -37,6 +37,7 @@ model User {
   notifications  Notification[]
   institutionInterests InstitutionInterest[]
   jobApplications JobApplication[]
+  loginEvents     LoginEvent[]
 }
 
 model Notification {
@@ -442,4 +443,14 @@ model EmailEvent {
   @@index([eventType])
   @@index([resendId])
   @@index([timestamp])
+}
+
+model LoginEvent {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([userId])
 }
