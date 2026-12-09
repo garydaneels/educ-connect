@@ -208,6 +208,7 @@ model InternshipSlot {
   totalPlaces     Int
   availablePlaces Int
   description     String?
+  permanent       Boolean     @default(false) // accueil permanent, sans dates précises
 
   applications    Application[]
 

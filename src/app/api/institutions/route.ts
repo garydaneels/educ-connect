@@ -16,11 +16,17 @@ export async function GET(req: NextRequest) {
 
   const now = new Date();
 
+  // Les places permanentes correspondent à toutes les périodes recherchées
   const slotWhere = {
     availablePlaces: { gt: 0 },
     ...(stageStart && stageEnd ? {
-      startDate: { lte: new Date(stageEnd) },
-      endDate:   { gte: new Date(stageStart) },
+      OR: [
+        { permanent: true },
+        {
+          startDate: { lte: new Date(stageEnd) },
+          endDate:   { gte: new Date(stageStart) },
+        },
+      ],
     } : {}),
   };
 

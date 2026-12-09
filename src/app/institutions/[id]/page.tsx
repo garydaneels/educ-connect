@@ -11,7 +11,13 @@ interface Slot {
   id: string;
   availablePlaces: number;
   description?: string;
+  permanent?: boolean;
+  startDate?: string | null;
+  endDate?: string | null;
 }
+
+const fmtSlotDate = (d: string) => new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "short", year: "numeric" });
+
 
 interface Institution {
   id: string;
@@ -220,6 +226,10 @@ export default function InstitutionDetailPage() {
                   {institution.slots.map(slot => (
                     <div key={slot.id} className="border border-orange-100 bg-orange-50 rounded-xl p-4">
                       {slot.description && <p className="text-sm font-medium text-stone-800 mb-2">{slot.description}</p>}
+                      {slot.permanent && <p className="text-xs text-green-700 font-medium mb-2">♾ Accueil permanent, toute l&apos;année</p>}
+                      {!slot.permanent && slot.startDate && slot.endDate && (
+                        <p className="text-xs text-sky-700 font-medium mb-2">📅 du {fmtSlotDate(slot.startDate)} au {fmtSlotDate(slot.endDate)}</p>
+                      )}
                       <p className="text-xs text-orange-600 font-medium mb-3">
                         {slot.availablePlaces} place{slot.availablePlaces > 1 ? "s" : ""} disponible{slot.availablePlaces > 1 ? "s" : ""}
                       </p>

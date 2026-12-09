@@ -11,7 +11,12 @@ interface Slot {
   totalPlaces: number;
   availablePlaces: number;
   description?: string;
+  permanent?: boolean;
+  startDate?: string | null;
+  endDate?: string | null;
 }
+
+type SlotMode = "none" | "dates" | "permanent";
 
 interface Institution {
   id: string;
@@ -31,7 +36,13 @@ function StagesContent() {
   const [showSlotForm, setShowSlotForm] = useState(false);
   const [totalPlaces, setTotalPlaces] = useState(1);
   const [slotDesc, setSlotDesc] = useState("");
+  const [slotMode, setSlotMode] = useState<SlotMode>("none");
+  const [slotStart, setSlotStart] = useState("");
+  const [slotEnd, setSlotEnd] = useState("");
+  const [slotError, setSlotError] = useState("");
   const [savingSlot, setSavingSlot] = useState(false);
+  const [editingPlaces, setEditingPlaces] = useState<string | null>(null);
+  const [editValue, setEditValue] = useState(0);
 
   useEffect(() => {
     if (status === "unauthenticated") router.push("/login");
@@ -47,19 +58,52 @@ function StagesContent() {
 
   async function handleAddSlot() {
     if (!institution) return;
+    setSlotError("");
+    if (slotMode === "dates" && (!slotStart || !slotEnd)) {
+      return setSlotError("Indiquez la date de début et la date de fin.");
+    }
+    if (slotMode === "dates" && slotEnd < slotStart) {
+      return setSlotError("La date de fin doit être après la date de début.");
+    }
     setSavingSlot(true);
     const res = await fetch(`/api/institutions/${institution.id}/slots`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ totalPlaces, description: slotDesc }),
+      body: JSON.stringify({
+        totalPlaces,
+        description: slotDesc,
+        mode: slotMode,
+        startDate: slotMode === "dates" ? slotStart : null,
+        endDate: slotMode === "dates" ? slotEnd : null,
+      }),
     });
     if (res.ok) {
       const slot = await res.json();
       setInstitution(prev => prev ? { ...prev, slots: [...(prev.slots || []), slot] } : prev);
       setShowSlotForm(false);
-      setTotalPlaces(1); setSlotDesc("");
+      setTotalPlaces(1); setSlotDesc(""); setSlotMode("none"); setSlotStart(""); setSlotEnd("");
+    } else {
+      const data = await res.json().catch(() => ({}));
+      setSlotError(data.error || "Impossible d'ajouter cette place.");
     }
     setSavingSlot(false);
+  }
+
+  async function handleSavePlaces(slotId: string) {
+    if (!institution) return;
+    const res = await fetch(`/api/institutions/${institution.id}/slots/${slotId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ availablePlaces: editValue }),
+    });
+    if (res.ok) {
+      const updated = await res.json();
+      setInstitution(prev => prev ? { ...prev, slots: prev.slots.map(sl => sl.id === slotId ? { ...sl, ...updated } : sl) } : prev);
+      setEditingPlaces(null);
+    } else {
+      const data = await res.json().catch(() => ({}));
+      alert(data.error || "Impossible de modifier les places.");
+    }
   }
 
   async function handleDeleteSlot(slotId: string) {
@@ -167,6 +211,36 @@ function StagesContent() {
               {showSlotForm && (
                 <div className="px-6 py-5 bg-orange-50 border-b border-orange-100">
                   <p className="text-sm font-medium text-stone-800 mb-4">Nouvelle période de stage</p>
+                  <div className="mb-4">
+                    <p className="block text-xs font-medium text-stone-500 mb-1.5">Type de place *</p>
+                    <div className="grid sm:grid-cols-3 gap-2">
+                      {([
+                        { value: "none", label: "Sans date précise", hint: "Places ouvertes, sans calendrier" },
+                        { value: "dates", label: "Période précise", hint: "Du … au … (dates fixes)" },
+                        { value: "permanent", label: "Accueil permanent", hint: "Toute l'année, sans dates" },
+                      ] as { value: SlotMode; label: string; hint: string }[]).map(opt => (
+                        <label key={opt.value} className={`cursor-pointer rounded-xl border px-3 py-2.5 text-sm bg-white ${slotMode === opt.value ? "border-orange-400 ring-2 ring-orange-200" : "border-stone-200"}`}>
+                          <input type="radio" name="slotMode" className="mr-2 accent-orange-500" checked={slotMode === opt.value} onChange={() => setSlotMode(opt.value)} />
+                          <span className="font-medium text-stone-800">{opt.label}</span>
+                          <span className="block text-xs text-stone-500 mt-0.5 ml-5">{opt.hint}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+                  {slotMode === "dates" && (
+                    <div className="grid sm:grid-cols-2 gap-4 mb-4">
+                      <div>
+                        <label className="block text-xs font-medium text-stone-500 mb-1.5">Date de début *</label>
+                        <input type="date" value={slotStart} onChange={e => setSlotStart(e.target.value)}
+                          className="w-full border border-stone-200 rounded-xl px-3 py-2 text-sm text-stone-900 bg-white focus:outline-none focus:ring-2 focus:ring-orange-300" />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-medium text-stone-500 mb-1.5">Date de fin *</label>
+                        <input type="date" value={slotEnd} onChange={e => setSlotEnd(e.target.value)}
+                          className="w-full border border-stone-200 rounded-xl px-3 py-2 text-sm text-stone-900 bg-white focus:outline-none focus:ring-2 focus:ring-orange-300" />
+                      </div>
+                    </div>
+                  )}
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-medium text-stone-500 mb-1.5">Nombre de places *</label>
@@ -179,6 +253,7 @@ function StagesContent() {
                         className="w-full border border-stone-200 rounded-xl px-3 py-2 text-sm text-stone-900 bg-white focus:outline-none focus:ring-2 focus:ring-orange-300" />
                     </div>
                   </div>
+                  {slotError && <p className="text-sm text-red-600 mt-3">{slotError}</p>}
                   <div className="flex gap-3 mt-5">
                     <button type="button" onClick={() => setShowSlotForm(false)}
                       className="border border-stone-200 bg-white text-stone-600 rounded-xl px-5 py-2 text-sm hover:bg-stone-50 transition-colors">
@@ -219,6 +294,14 @@ function StagesContent() {
                             🗑
                           </button>
                         </div>
+                        <div className="mb-3 flex flex-wrap gap-1.5">
+                          {slot.permanent && <span className="text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded-full font-medium">♾ Accueil permanent</span>}
+                          {!slot.permanent && slot.startDate && slot.endDate && (
+                            <span className="text-xs bg-sky-100 text-sky-800 px-2 py-0.5 rounded-full font-medium">
+                              📅 du {fmtShort(slot.startDate)} au {fmtShort(slot.endDate)}
+                            </span>
+                          )}
+                        </div>
                         <div className="flex items-center justify-between mb-2">
                           <span className="text-xs font-medium text-orange-700 bg-white border border-orange-200 px-2.5 py-1 rounded-full">
                             {slot.availablePlaces}/{slot.totalPlaces} places
@@ -231,6 +314,21 @@ function StagesContent() {
                           <div className="h-full bg-orange-400 rounded-full transition-all"
                             style={{ width: `${Math.max(0, (slot.availablePlaces / slot.totalPlaces) * 100)}%` }} />
                         </div>
+                        {editingPlaces === slot.id ? (
+                          <div className="mt-3 flex items-center gap-2">
+                            <label className="text-xs text-stone-500">Places disponibles</label>
+                            <input type="number" min={0} max={slot.totalPlaces} value={editValue}
+                              onChange={e => setEditValue(+e.target.value)}
+                              className="w-20 border border-stone-200 rounded-lg px-2 py-1 text-sm bg-white text-stone-900" />
+                            <button onClick={() => handleSavePlaces(slot.id)} className="text-xs bg-orange-500 hover:bg-orange-600 text-white px-3 py-1.5 rounded-lg font-medium">Enregistrer</button>
+                            <button onClick={() => setEditingPlaces(null)} className="text-xs border border-stone-200 bg-white text-stone-600 px-3 py-1.5 rounded-lg">Annuler</button>
+                          </div>
+                        ) : (
+                          <button onClick={() => { setEditingPlaces(slot.id); setEditValue(slot.availablePlaces); }}
+                            className="mt-3 text-xs text-orange-700 hover:underline font-medium">
+                            Modifier les places disponibles
+                          </button>
+                        )}
                       </div>
                     ))}
                   </div>

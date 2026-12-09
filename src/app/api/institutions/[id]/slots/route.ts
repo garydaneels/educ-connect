@@ -35,12 +35,34 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     return NextResponse.json({ error: "Description trop longue (max 2000 caractères)" }, { status: 400 });
   }
 
+  // Mode : "none" (sans date précise, comportement historique), "dates" (période précise) ou "permanent"
+  const mode = data.mode ?? "none";
+  if (!["none", "dates", "permanent"].includes(mode)) {
+    return NextResponse.json({ error: "Type de place invalide" }, { status: 400 });
+  }
+
+  let startDate: Date | null = null;
+  let endDate: Date | null = null;
+  if (mode === "dates") {
+    startDate = typeof data.startDate === "string" ? new Date(data.startDate) : null;
+    endDate = typeof data.endDate === "string" ? new Date(data.endDate) : null;
+    if (!startDate || !endDate || isNaN(startDate.getTime()) || isNaN(endDate.getTime())) {
+      return NextResponse.json({ error: "Dates de début et de fin requises" }, { status: 400 });
+    }
+    if (endDate < startDate) {
+      return NextResponse.json({ error: "La date de fin doit être après la date de début" }, { status: 400 });
+    }
+  }
+
   const slot = await prisma.internshipSlot.create({
     data: {
       institutionId: id,
       totalPlaces: data.totalPlaces,
       availablePlaces: data.totalPlaces,
       description: data.description.trim(),
+      permanent: mode === "permanent",
+      startDate,
+      endDate,
     },
   });
 
