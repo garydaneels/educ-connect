@@ -151,10 +151,9 @@ export default function InstitutionJobsPage() {
     ? jobs.filter(j => j.contractType === "ETUDIANT")
     : jobs.filter(j => j.contractType !== "ETUDIANT");
 
-  // Calculer les slots disponibles
-  const jobsStudentTotal = jobsAddonPacks * 5;
+  // Jobs étudiants : illimités, inclus dans l'abonnement
   const jobsStudentUsed = jobs.filter(j => j.contractType === "ETUDIANT").length;
-  const jobsStudentRemaining = jobsStudentTotal - jobsStudentUsed;
+  const jobsStudentRemaining = Infinity;
 
   const jobEmploymentTotal = jobOffersAddonPacks * 1;
   const jobEmploymentUsed = jobs.filter(j => j.contractType !== "ETUDIANT").length;
@@ -216,8 +215,8 @@ export default function InstitutionJobsPage() {
               <div className="grid grid-cols-2 gap-4 mb-6">
                 <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
                   <p className="text-xs text-emerald-600 font-medium mb-1">Jobs étudiants</p>
-                  <p className="text-2xl font-bold text-emerald-700 mb-1">{jobsStudentRemaining} <span className="text-sm font-normal">slots restants</span></p>
-                  <p className="text-xs text-emerald-600">{jobsStudentUsed} utilisés sur {jobsStudentTotal} ({jobsAddonPacks} pack{jobsAddonPacks > 1 ? 's' : ''} × 5)</p>
+                  <p className="text-2xl font-bold text-emerald-700 mb-1">Illimité</p>
+                  <p className="text-xs text-emerald-600">{jobsStudentUsed} offre{jobsStudentUsed > 1 ? 's' : ''} publiée{jobsStudentUsed > 1 ? 's' : ''} · inclus dans l'abonnement</p>
                 </div>
                 <div className="bg-sky-50 border border-sky-200 rounded-xl p-4">
                   <p className="text-xs text-sky-600 font-medium mb-1">Offres d'emploi</p>
@@ -226,8 +225,8 @@ export default function InstitutionJobsPage() {
                 </div>
               </div>
               <button onClick={() => router.push("/institution/membership?tab=addons")}
-                className="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl text-sm font-medium transition-colors mb-6">
-                📦 Acheter des packs supplémentaires
+                className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2.5 rounded-xl text-sm font-medium transition-colors mb-6">
+                🎯 Acheter des offres d'emploi (75 € l'offre)
               </button>
             </>
           )}

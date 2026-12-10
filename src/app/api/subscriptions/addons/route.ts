@@ -38,7 +38,7 @@ export async function POST(req: NextRequest) {
     const addonRequest = await prisma.addonPackRequest.create({
       data: {
         subscriptionId,
-        jobsAddonPacks: jobsAddonPacks || 0,
+        jobsAddonPacks: 0, // jobs étudiants inclus et illimités dans l'abonnement
         jobOffersAddonPacks: jobOffersAddonPacks || 0,
         paymentReference: generatePaymentReference() + "-ADDON",
         exemptFromVAT: exemptFromVAT || false,

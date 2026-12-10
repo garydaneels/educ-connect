@@ -49,8 +49,8 @@ const PLANS = [
   },
 ];
 
-const JOBS_ADDON_PRICE = { price: 50, label: "+50 €" };
-const JOB_OFFERS_ADDON_PRICE = { price: 150, label: "+150 €" };
+// Jobs étudiants : inclus et illimités dans l'abonnement. Offres d'emploi : 75 € par offre.
+const JOB_OFFERS_ADDON_PRICE = { price: 75, label: "+75 €" };
 
 const PLAN_LABELS: Record<string, string> = {
   MONTHLY:   "Mensuel",
@@ -79,7 +79,7 @@ function MembershipContent() {
   const [institution, setInstitution] = useState<Institution | null>(null);
   const [loading, setLoading] = useState(true);
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
-  const [jobsAddonPacks, setJobsAddonPacks] = useState(0);
+  const jobsAddonPacks = 0; // jobs étudiants illimités, inclus dans l'abonnement
   const [jobOffersAddonPacks, setJobOffersAddonPacks] = useState(0);
   const [exemptFromVAT, setExemptFromVAT] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -148,7 +148,7 @@ function MembershipContent() {
     });
     if (res.ok) {
       // La demande a été créée, on réinitialise juste le formulaire
-      setJobsAddonPacks(0);
+
       setJobOffersAddonPacks(0);
       setSubmitted(true);
     }
@@ -159,9 +159,8 @@ function MembershipContent() {
 
   const subscription = institution?.subscription;
   const selectedPlanData = PLANS.find(p => p.key === selectedPlan);
-  const jobsAddonCost = jobsAddonPacks * JOBS_ADDON_PRICE.price;
   const jobOffersCost = jobOffersAddonPacks * JOB_OFFERS_ADDON_PRICE.price;
-  const subtotal = selectedPlanData ? selectedPlanData.price + jobsAddonCost + jobOffersCost : 0;
+  const subtotal = selectedPlanData ? selectedPlanData.price + jobOffersCost : 0;
   const vat = exemptFromVAT ? 0 : Math.round(subtotal * 0.21 * 100) / 100;
   const totalPrice = subtotal + vat;
   const refVirement = subscription?.paymentReference || "EDUC-XXXXXXXX";
@@ -191,11 +190,9 @@ function MembershipContent() {
                 <p className="text-sm font-medium text-green-700">✅ Abonnement actif</p>
                 <p className="text-xl font-medium text-stone-900 mt-1">{PLAN_LABELS[subscription.plan] ?? subscription.plan}</p>
                 <div className="flex flex-wrap gap-2 mt-2">
-                  {subscription.jobsAddonPacks > 0 && (
-                    <span className="inline-flex items-center gap-1 text-xs bg-emerald-100 text-emerald-700 border border-emerald-200 px-2.5 py-0.5 rounded-full font-medium">
-                      💼 Jobs étudiants ({subscription.jobsAddonPacks} pack{subscription.jobsAddonPacks > 1 ? 's' : ''})
-                    </span>
-                  )}
+                  <span className="inline-flex items-center gap-1 text-xs bg-emerald-100 text-emerald-700 border border-emerald-200 px-2.5 py-0.5 rounded-full font-medium">
+                    💼 Jobs étudiants illimités (inclus)
+                  </span>
                   {subscription.jobOffersAddonPacks > 0 && (
                     <span className="inline-flex items-center gap-1 text-xs bg-sky-100 text-sky-700 border border-sky-200 px-2.5 py-0.5 rounded-full font-medium">
                       🎯 Offres d'emploi ({subscription.jobOffersAddonPacks} pack{subscription.jobOffersAddonPacks > 1 ? 's' : ''})
@@ -213,37 +210,6 @@ function MembershipContent() {
               <strong>{subscription.endDate ? fmt(subscription.endDate) : "—"}</strong>.
             </div>
           </div>
-
-          {/* Supplément Jobs étudiants */}
-          {subscription.jobsAddonPacks === 0 && (
-            <div className="bg-white border border-stone-200 rounded-2xl p-6">
-              <div className="flex items-start gap-4">
-                <span className="text-3xl">💼</span>
-                <div className="flex-1">
-                  <p className="font-medium text-stone-900 mb-0.5">Ajouter le supplément Jobs étudiants</p>
-                  <p className="text-sm text-stone-500 mb-1">
-                    Publiez des offres de jobs étudiants dans le secteur social de Belgique francophone.
-                    <> Prix : <strong>{JOBS_ADDON_PRICE.label}</strong>.</>
-                  </p>
-                  <div className="mt-4 bg-stone-50 rounded-xl p-4 space-y-2 text-sm">
-                    {[
-                      { label: "Bénéficiaire", value: "Westinser ASBL" },
-                      { label: "IBAN",          value: "BE21 3750 0054 5303" },
-                      { label: "BIC",           value: "GEBABEBB" },
-                      { label: "Montant",       value: `${JOBS_ADDON_PRICE.price},00 €` },
-                      { label: "Communication", value: `${refVirement}-JOBS`, highlight: true },
-                    ].map(row => (
-                      <div key={row.label} className={`flex justify-between items-center py-1.5 px-3 rounded-lg ${(row as { highlight?: boolean }).highlight ? "bg-amber-50 border border-amber-200" : "bg-white border border-stone-100"}`}>
-                        <span className="text-stone-500">{row.label}</span>
-                        <span className={`font-medium text-xs ${(row as { highlight?: boolean }).highlight ? "text-amber-800 font-mono" : "text-stone-900"}`}>{row.value}</span>
-                      </div>
-                    ))}
-                    <p className="text-xs text-stone-500 pt-1">Envoyez confirmation à <a href="mailto:contact@educonnect.be" className="text-sky-600 underline">contact@educonnect.be</a></p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
 
           {/* Résiliation */}
           <div className="bg-white border border-stone-200 rounded-2xl p-6">
@@ -316,32 +282,10 @@ function MembershipContent() {
             <div className="bg-gradient-to-br from-emerald-50 to-white border-2 border-emerald-200 rounded-2xl p-8 mb-8">
               <div className="mb-8">
                 <h2 className="text-2xl font-medium text-stone-900 mb-2">Ajouter des packs supplémentaires</h2>
-                <p className="text-stone-500">Augmentez votre quota de jobs étudiants et offres d'emploi.</p>
+                <p className="text-stone-500">Les jobs étudiants sont illimités et inclus. Ajoutez des offres d'emploi au besoin.</p>
               </div>
 
               <div className="grid sm:grid-cols-2 gap-4 mb-8">
-                {/* Jobs étudiants addon */}
-                <div className="bg-white border-2 border-emerald-200 rounded-2xl p-6 flex flex-col">
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="flex-1">
-                      <p className="text-2xl mb-1">💼</p>
-                      <p className="font-semibold text-stone-900 text-lg">Jobs étudiants</p>
-                      <p className="text-sm text-emerald-700 font-medium mt-1">5 slots par pack</p>
-                    </div>
-                  </div>
-                  <p className="text-sm text-stone-600 mb-4 flex-1">Ajoutez des slots pour publier plus de jobs étudiants.</p>
-                  <div className="flex items-center justify-between pt-4 border-t border-emerald-100">
-                    <div className="flex items-center gap-3">
-                      <button onClick={() => setJobsAddonPacks(Math.max(0, jobsAddonPacks - 1))}
-                        className="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 hover:bg-emerald-200 transition-colors flex items-center justify-center font-bold text-lg">−</button>
-                      <span className="w-10 text-center font-bold text-stone-900 text-lg">{jobsAddonPacks}</span>
-                      <button onClick={() => setJobsAddonPacks(jobsAddonPacks + 1)}
-                        className="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 hover:bg-emerald-200 transition-colors flex items-center justify-center font-bold text-lg">+</button>
-                    </div>
-                    <p className="font-semibold text-emerald-700 text-lg">{jobsAddonPacks * 50}€</p>
-                  </div>
-                </div>
-
                 {/* Offres d'emploi addon */}
                 <div className="bg-white border-2 border-sky-200 rounded-2xl p-6 flex flex-col">
                   <div className="flex items-start justify-between mb-4">
@@ -360,36 +304,30 @@ function MembershipContent() {
                       <button onClick={() => setJobOffersAddonPacks(jobOffersAddonPacks + 1)}
                         className="w-10 h-10 rounded-lg bg-sky-100 text-sky-700 hover:bg-sky-200 transition-colors flex items-center justify-center font-bold text-lg">+</button>
                     </div>
-                    <p className="font-semibold text-sky-700 text-lg">{jobOffersAddonPacks * 150}€</p>
+                    <p className="font-semibold text-sky-700 text-lg">{jobOffersAddonPacks * 75}€</p>
                   </div>
                 </div>
               </div>
 
               {/* Récapitulatif et paiement */}
-              {(jobsAddonPacks > 0 || jobOffersAddonPacks > 0) && (
+              {jobOffersAddonPacks > 0 && (
                 <div className="bg-white border border-stone-200 rounded-2xl p-6">
                   <h3 className="font-medium text-stone-900 mb-4">Détails du paiement</h3>
 
                   <div className="space-y-2 mb-5">
-                    {jobsAddonPacks > 0 && (
-                      <div className="flex justify-between text-sm">
-                        <span className="text-stone-500">💼 Jobs étudiants ({jobsAddonPacks} pack{jobsAddonPacks > 1 ? 's' : ''})</span>
-                        <span className="font-medium text-stone-900">{jobsAddonPacks * 50} €</span>
-                      </div>
-                    )}
                     {jobOffersAddonPacks > 0 && (
                       <div className="flex justify-between text-sm">
                         <span className="text-stone-500">🎯 Offres d'emploi ({jobOffersAddonPacks} pack{jobOffersAddonPacks > 1 ? 's' : ''})</span>
-                        <span className="font-medium text-stone-900">{jobOffersAddonPacks * 150} €</span>
+                        <span className="font-medium text-stone-900">{jobOffersAddonPacks * 75} €</span>
                       </div>
                     )}
                     <div className="flex justify-between text-sm text-stone-400">
                       <span>TVA ({exemptFromVAT ? "0% — Exonéré" : "21%"})</span>
-                      <span>{Math.round(((jobsAddonPacks * 50) + (jobOffersAddonPacks * 150)) * (exemptFromVAT ? 0 : 0.21) * 100) / 100} €</span>
+                      <span>{Math.round((jobOffersAddonPacks * 75) * (exemptFromVAT ? 0 : 0.21) * 100) / 100} €</span>
                     </div>
                     <div className="flex justify-between font-medium text-stone-900 pt-2 border-t border-stone-100">
                       <span>Total</span>
-                      <span className="text-lg">{Math.round((((jobsAddonPacks * 50) + (jobOffersAddonPacks * 150)) * (exemptFromVAT ? 1 : 1.21)) * 100) / 100} €</span>
+                      <span className="text-lg">{Math.round(((jobOffersAddonPacks * 75) * (exemptFromVAT ? 1 : 1.21)) * 100) / 100} €</span>
                     </div>
                   </div>
 
@@ -398,7 +336,7 @@ function MembershipContent() {
                       { label: "Bénéficiaire", value: "Westinser ASBL" },
                       { label: "IBAN",          value: "BE21 3750 0054 5303" },
                       { label: "BIC / SWIFT",   value: "GEBABEBB" },
-                      { label: "Montant",       value: `${Math.round((((jobsAddonPacks * 50) + (jobOffersAddonPacks * 150)) * (exemptFromVAT ? 1 : 1.21)) * 100) / 100},00 €` },
+                      { label: "Montant",       value: `${Math.round(((jobOffersAddonPacks * 75) * (exemptFromVAT ? 1 : 1.21)) * 100) / 100},00 €` },
                       { label: "Communication", value: `${subscription?.paymentReference || "EDUC-XXXXXXXX"}-ADDON`, highlight: true },
                     ].map(row => (
                       <div key={row.label} className={`flex justify-between items-center py-2.5 px-3 rounded-lg ${(row as { highlight?: boolean }).highlight ? "bg-amber-50 border border-amber-200" : "bg-white border border-stone-100"}`}>
@@ -451,7 +389,7 @@ function MembershipContent() {
                     const config = colorConfig[plan.key as keyof typeof colorConfig] || colorConfig.ANNUAL;
                     const active = selectedPlan === plan.key;
                     return (
-                      <button key={plan.key} onClick={() => { setSelectedPlan(plan.key); setJobsAddonPacks(0); }}
+                      <button key={plan.key} onClick={() => { setSelectedPlan(plan.key); }}
                         className={`text-left rounded-2xl border-2 p-6 transition-all bg-gradient-to-br ${config.gradient} ${config.border} flex flex-col shadow-sm hover:shadow-md`}>
                         {plan.highlight && (
                           <div className={`mb-3 inline-block text-xs font-bold ${config.badgeBg} text-white px-2.5 py-1 rounded-full whitespace-nowrap w-fit`}>
@@ -486,27 +424,6 @@ function MembershipContent() {
                   <h2 className="font-medium text-stone-900">Options supplémentaires</h2>
                 </div>
                 <div className="grid sm:grid-cols-2 gap-4">
-                  <div className="bg-gradient-to-br from-emerald-50 to-white border-2 border-emerald-200 rounded-2xl p-6 flex flex-col">
-                    <div className="flex items-start justify-between mb-4">
-                      <div className="flex-1">
-                        <p className="text-2xl mb-1">💼</p>
-                        <p className="font-semibold text-stone-900 text-lg">Jobs étudiants</p>
-                        <p className="text-sm text-emerald-700 font-medium mt-1">5 slots par pack</p>
-                      </div>
-                    </div>
-                    <p className="text-sm text-stone-600 mb-4 flex-1">Publiez des offres de jobs étudiants dans le secteur social de Belgique francophone.</p>
-                    <div className="flex items-center justify-between pt-4 border-t border-emerald-100">
-                      <div className="flex items-center gap-3">
-                        <button onClick={() => setJobsAddonPacks(Math.max(0, jobsAddonPacks - 1))}
-                          className="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 hover:bg-emerald-200 transition-colors flex items-center justify-center font-bold text-lg">−</button>
-                        <span className="w-10 text-center font-bold text-stone-900 text-lg">{jobsAddonPacks}</span>
-                        <button onClick={() => setJobsAddonPacks(jobsAddonPacks + 1)}
-                          className="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 hover:bg-emerald-200 transition-colors flex items-center justify-center font-bold text-lg">+</button>
-                      </div>
-                      <p className="font-semibold text-emerald-700 text-lg">{jobsAddonPacks * 50}€</p>
-                    </div>
-                  </div>
-
                   <div className="bg-gradient-to-br from-sky-50 to-white border-2 border-sky-200 rounded-2xl p-6 flex flex-col">
                     <div className="flex items-start justify-between mb-4">
                       <div className="flex-1">
@@ -524,7 +441,7 @@ function MembershipContent() {
                         <button onClick={() => setJobOffersAddonPacks(jobOffersAddonPacks + 1)}
                           className="w-10 h-10 rounded-lg bg-sky-100 text-sky-700 hover:bg-sky-200 transition-colors flex items-center justify-center font-bold text-lg">+</button>
                       </div>
-                      <p className="font-semibold text-sky-700 text-lg">{jobOffersAddonPacks * 150}€</p>
+                      <p className="font-semibold text-sky-700 text-lg">{jobOffersAddonPacks * 75}€</p>
                     </div>
                   </div>
                 </div>
@@ -591,12 +508,6 @@ function MembershipContent() {
                           <span className="text-stone-500">{selectedPlanData?.label} ({selectedPlanData?.period})</span>
                           <span className="font-medium text-stone-900">{selectedPlanData?.price} €</span>
                         </div>
-                        {jobsAddonPacks > 0 && (
-                          <div className="flex justify-between text-sm">
-                            <span className="text-stone-500">💼 Jobs étudiants ({jobsAddonPacks} pack{jobsAddonPacks > 1 ? 's' : ''})</span>
-                            <span className="font-medium text-stone-900">{jobsAddonCost} €</span>
-                          </div>
-                        )}
                         {jobOffersAddonPacks > 0 && (
                           <div className="flex justify-between text-sm">
                             <span className="text-stone-500">🎯 Offres d'emploi ({jobOffersAddonPacks} pack{jobOffersAddonPacks > 1 ? 's' : ''})</span>

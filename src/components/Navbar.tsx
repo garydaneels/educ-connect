@@ -21,7 +21,8 @@ export function Navbar() {
     }).catch(() => {});
     if (user.role === "INSTITUTION") {
       fetch("/api/institutions/mine", { credentials: "include" }).then(r => r.json()).then(data => {
-        setHasJobsAddon((data?.subscription?.jobsAddonPacks ?? 0) > 0);
+        // Jobs étudiants inclus dans tout abonnement actif
+        setHasJobsAddon(data?.subscription?.status === "ACTIVE");
       }).catch(() => {});
     }
   }, [user?.role]);

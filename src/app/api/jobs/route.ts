@@ -38,10 +38,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Abonnement actif requis" }, { status: 403 });
   }
 
-  // Vérifier les packs disponibles selon le type de contrat
-  if (contractType === "ETUDIANT" && sub.jobsAddonPacks <= 0) {
-    return NextResponse.json({ error: "Supplément Jobs étudiants requis" }, { status: 403 });
-  }
+  // Jobs étudiants : illimités et inclus dans l'abonnement actif.
+  // Offres d'emploi : un slot payant par offre (pack acheté).
   if (contractType !== "ETUDIANT" && sub.jobOffersAddonPacks <= 0) {
     return NextResponse.json({ error: "Supplément Offres d'emploi requis" }, { status: 403 });
   }

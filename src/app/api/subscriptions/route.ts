@@ -73,10 +73,10 @@ export async function POST(req: NextRequest) {
   const sub = existing
     ? await prisma.subscription.update({
         where: { institutionId: institution.id },
-        data: { plan, status: "PENDING_PAYMENT", startDate, endDate, jobsAddonPacks: jobsAddonPacks ?? 0, jobOffersAddonPacks: jobOffersAddonPacks ?? 0, exemptFromVAT: exemptFromVAT ?? false, paymentReference: paymentRef },
+        data: { plan, status: "PENDING_PAYMENT", startDate, endDate, jobsAddonPacks: 0, jobOffersAddonPacks: jobOffersAddonPacks ?? 0, exemptFromVAT: exemptFromVAT ?? false, paymentReference: paymentRef },
       })
     : await prisma.subscription.create({
-        data: { institutionId: institution.id, plan, status: "PENDING_PAYMENT", startDate, endDate, paymentReference: paymentRef, jobsAddonPacks: jobsAddonPacks ?? 0, jobOffersAddonPacks: jobOffersAddonPacks ?? 0, exemptFromVAT: exemptFromVAT ?? false },
+        data: { institutionId: institution.id, plan, status: "PENDING_PAYMENT", startDate, endDate, paymentReference: paymentRef, jobsAddonPacks: 0, jobOffersAddonPacks: jobOffersAddonPacks ?? 0, exemptFromVAT: exemptFromVAT ?? false },
       });
 
   // Envoyer les emails
@@ -93,8 +93,8 @@ export async function POST(req: NextRequest) {
         SCHOOL: 150,    // Établissements scolaires: 150€ pour 10 mois
       };
       const basPrice = planPrices[plan] || 0;
-      const jobsPrice = (jobsAddonPacks ?? 0) * 50;
-      const jobOffersPrice = (jobOffersAddonPacks ?? 0) * 150;
+      const jobsPrice = 0; // jobs étudiants inclus dans l'abonnement
+      const jobOffersPrice = (jobOffersAddonPacks ?? 0) * 75;
       const subtotal = basPrice + jobsPrice + jobOffersPrice;
       const vat = exemptFromVAT ? 0 : Math.round(subtotal * 0.21 * 100) / 100;
       const totalPrice = subtotal + vat;

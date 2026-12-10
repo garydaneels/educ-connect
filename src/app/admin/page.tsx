@@ -920,14 +920,14 @@ export default function AdminPage() {
                               <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-2.5">
                                 <p className="text-xs text-emerald-700 font-medium">💼 Jobs étudiants</p>
                                 <p className="text-sm font-bold text-emerald-800 mt-0.5">{req.jobsAddonPacks} pack{req.jobsAddonPacks > 1 ? 's' : ''}</p>
-                                <p className="text-xs text-emerald-600 mt-1">{req.jobsAddonPacks * 5} slots (50€/pack)</p>
+                                <p className="text-xs text-emerald-600 mt-1">{req.jobsAddonPacks * 5} slots (ancien pack, inclus)</p>
                               </div>
                             )}
                             {req.jobOffersAddonPacks > 0 && (
                               <div className="bg-sky-50 border border-sky-200 rounded-lg p-2.5">
                                 <p className="text-xs text-sky-700 font-medium">🎯 Offres d'emploi</p>
                                 <p className="text-sm font-bold text-sky-800 mt-0.5">{req.jobOffersAddonPacks} pack{req.jobOffersAddonPacks > 1 ? 's' : ''}</p>
-                                <p className="text-xs text-sky-600 mt-1">{req.jobOffersAddonPacks} slot{req.jobOffersAddonPacks > 1 ? 's' : ''} (150€/pack)</p>
+                                <p className="text-xs text-sky-600 mt-1">{req.jobOffersAddonPacks} slot{req.jobOffersAddonPacks > 1 ? 's' : ''} (75€/offre)</p>
                               </div>
                             )}
                           </div>
@@ -1054,7 +1054,7 @@ export default function AdminPage() {
               <div className="flex items-center justify-between px-4 py-3 rounded-xl border border-emerald-200 bg-emerald-50">
                 <div>
                   <p className="text-sm font-medium text-stone-900">💼 Jobs étudiants</p>
-                  <p className="text-xs text-stone-600">50€/pack (5 slots)</p>
+                  <p className="text-xs text-stone-600">Inclus dans l'abonnement, illimité</p>
                 </div>
                 <div className="flex items-center gap-2">
                   <button onClick={() => setActivateJobsAddonPacks(Math.max(0, activateJobsAddonPacks - 1))}
@@ -1069,7 +1069,7 @@ export default function AdminPage() {
               <div className="flex items-center justify-between px-4 py-3 rounded-xl border border-sky-200 bg-sky-50">
                 <div>
                   <p className="text-sm font-medium text-stone-900">🎯 Offres d'emploi</p>
-                  <p className="text-xs text-stone-600">150€/pack (1 slot)</p>
+                  <p className="text-xs text-stone-600">75€ par offre (1 slot)</p>
                 </div>
                 <div className="flex items-center gap-2">
                   <button onClick={() => setActivateJobOffersAddonPacks(Math.max(0, activateJobOffersAddonPacks - 1))}

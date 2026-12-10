@@ -66,7 +66,7 @@ export async function PATCH(req: NextRequest) {
       });
 
       // Calculer le montant
-      const subtotal = (addonRequest.jobsAddonPacks * 50) + (addonRequest.jobOffersAddonPacks * 150);
+      const subtotal = addonRequest.jobOffersAddonPacks * 75; // jobs étudiants inclus dans l'abonnement
       const vat = addonRequest.exemptFromVAT ? 0 : Math.round(subtotal * 0.21 * 100) / 100;
       const totalAmount = subtotal + vat;
 

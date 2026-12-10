@@ -132,12 +132,18 @@ export default function StudentProfilePage() {
 
   async function saveProfile() {
     setSaving(true);
-    await fetch("/api/student/profile", {
+    const res = await fetch("/api/student/profile", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ presentation, experiences, previousStages: stages, stageStartDate: stageStartDate || null, stageEndDate: stageEndDate || null, stageMaxHours: stageMaxHours !== "" ? stageMaxHours : null, studyYear: studyYear || null, schoolName: schoolName || null, sectorPreference: sectorPreference || null }),
     });
     setSaving(false);
+    if (!res.ok) {
+      // Ne jamais afficher « sauvegardé » si le serveur a refusé les données
+      const err = await res.json().catch(() => ({}));
+      notify(`❌ ${err.error || "Sauvegarde impossible, réessayez."}`);
+      return;
+    }
     notify("✅ Profil sauvegardé");
   }
 

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { STUDY_YEARS } from "@/lib/constants";
 
 export async function GET() {
   const session = await getServerSession(authOptions);
@@ -73,8 +74,8 @@ export async function PATCH(req: NextRequest) {
   }
 
   if (data.studyYear !== undefined && data.studyYear) {
-    const validYears = ["BAC1", "BAC2", "BAC3", "MASTER1", "MASTER2"];
-    if (!validYears.includes(data.studyYear)) {
+    // Mêmes valeurs que la liste proposée dans le formulaire
+    if (!Object.keys(STUDY_YEARS).includes(data.studyYear)) {
       return NextResponse.json({ error: "Année d'étude invalide" }, { status: 400 });
     }
   }
