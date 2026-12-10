@@ -42,7 +42,7 @@ export async function GET(_req: NextRequest, { params }: Params) {
           jobOffer: { select: { title: true, institution: { select: { name: true } } } },
         },
       },
-      loginEvents: { orderBy: { createdAt: "desc" }, take: 10, select: { createdAt: true } },
+      loginEvents: { orderBy: { createdAt: "desc" }, take: 5, select: { createdAt: true } },
       _count: { select: { loginEvents: true } },
     },
   });
