@@ -170,6 +170,10 @@ function ProfileContent() {
       const updated = await res.json();
       setInstitution(prev => prev ? { ...prev, ...updated } : prev);
       setEditSection(null);
+    } else {
+      // Ne pas fermer la section ni laisser croire que c'est enregistré
+      const err = await res.json().catch(() => ({}));
+      alert(`Sauvegarde impossible : ${err.error || "erreur serveur"}`);
     }
     setSaving(false);
   }

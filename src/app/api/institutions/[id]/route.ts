@@ -85,18 +85,18 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     }
   }
 
-  // Validate teamSize if provided
-  if (data.teamSize !== undefined) {
-    if (typeof data.teamSize !== "number" || data.teamSize < 0 || data.teamSize > 10000) {
-      return NextResponse.json({ error: "Taille d'équipe invalide (0-10000)" }, { status: 400 });
-    }
+  // teamSize et founded sont stockés en texte (ex: "12 personnes", "1998") et saisis comme tels
+  if (data.teamSize !== undefined && data.teamSize !== null && typeof data.teamSize !== "string") {
+    return NextResponse.json({ error: "Taille d'équipe invalide" }, { status: 400 });
   }
-
-  // Validate founded year if provided
-  if (data.founded !== undefined) {
-    if (typeof data.founded !== "number" || data.founded < 1800 || data.founded > new Date().getFullYear()) {
-      return NextResponse.json({ error: `Année de fondation invalide (1800-${new Date().getFullYear()})` }, { status: 400 });
-    }
+  if (typeof data.teamSize === "string" && data.teamSize.length > 100) {
+    return NextResponse.json({ error: "Taille d'équipe trop longue (max 100 caractères)" }, { status: 400 });
+  }
+  if (data.founded !== undefined && data.founded !== null && typeof data.founded !== "string") {
+    return NextResponse.json({ error: "Année de fondation invalide" }, { status: 400 });
+  }
+  if (typeof data.founded === "string" && data.founded.length > 100) {
+    return NextResponse.json({ error: "Année de fondation trop longue (max 100 caractères)" }, { status: 400 });
   }
 
   const updated = await prisma.institution.update({
@@ -116,8 +116,8 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
       stageDescription: data.stageDescription,
       supervisorName: data.supervisorName,
       supervisorTitle: data.supervisorTitle,
-      teamSize: data.teamSize,
-      founded: data.founded,
+      teamSize: typeof data.teamSize === "string" ? (data.teamSize.trim() || null) : data.teamSize,
+      founded: typeof data.founded === "string" ? (data.founded.trim() || null) : data.founded,
     },
   });
 
