@@ -80,25 +80,28 @@ export async function PATCH(req: NextRequest) {
     }
   }
 
+  // Mêmes champs à la création (premier enregistrement) et à la mise à jour
+  const fields = {
+    ...(data.presentation !== undefined ? { presentation: data.presentation } : {}),
+    ...(data.experiences !== undefined ? { experiences: JSON.stringify(data.experiences) } : {}),
+    ...(data.previousStages !== undefined ? { previousStages: JSON.stringify(data.previousStages) } : {}),
+    ...(data.stageStartDate !== undefined ? { stageStartDate: data.stageStartDate ? new Date(data.stageStartDate) : null } : {}),
+    ...(data.stageEndDate !== undefined ? { stageEndDate: data.stageEndDate ? new Date(data.stageEndDate) : null } : {}),
+    ...(data.stageMaxHours !== undefined ? { stageMaxHours: data.stageMaxHours ? Number(data.stageMaxHours) : null } : {}),
+    ...(data.studyYear !== undefined ? { studyYear: data.studyYear || null } : {}),
+    ...(data.schoolName !== undefined ? { schoolName: data.schoolName || null } : {}),
+    ...(data.sectorPreference !== undefined ? { sectorPreference: data.sectorPreference || null } : {}),
+  };
+
   const profile = await prisma.studentProfile.upsert({
     where: { userId: user.id },
     create: {
       userId: user.id,
-      presentation: data.presentation ?? null,
-      experiences: JSON.stringify(data.experiences ?? []),
-      previousStages: JSON.stringify(data.previousStages ?? []),
+      experiences: "[]",
+      previousStages: "[]",
+      ...fields,
     },
-    update: {
-      ...(data.presentation !== undefined ? { presentation: data.presentation } : {}),
-      ...(data.experiences !== undefined ? { experiences: JSON.stringify(data.experiences) } : {}),
-      ...(data.previousStages !== undefined ? { previousStages: JSON.stringify(data.previousStages) } : {}),
-      ...(data.stageStartDate !== undefined ? { stageStartDate: data.stageStartDate ? new Date(data.stageStartDate) : null } : {}),
-      ...(data.stageEndDate !== undefined ? { stageEndDate: data.stageEndDate ? new Date(data.stageEndDate) : null } : {}),
-      ...(data.stageMaxHours !== undefined ? { stageMaxHours: data.stageMaxHours ? Number(data.stageMaxHours) : null } : {}),
-      ...(data.studyYear !== undefined ? { studyYear: data.studyYear || null } : {}),
-      ...(data.schoolName !== undefined ? { schoolName: data.schoolName || null } : {}),
-      ...(data.sectorPreference !== undefined ? { sectorPreference: data.sectorPreference || null } : {}),
-    },
+    update: fields,
   });
 
   return NextResponse.json(profile);
