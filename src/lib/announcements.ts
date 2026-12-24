@@ -5,7 +5,7 @@ import { brandedEmail } from "@/lib/email";
 import { studentCompleteness, professionalCompleteness } from "@/lib/profile-completeness";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
-const FROM = process.env.EMAIL_FROM || "noreply@educonnect.be";
+const FROM = process.env.EMAIL_FROM || "noreply@educ-connect.be";
 const BASE = process.env.NEXTAUTH_URL || "http://localhost:3000";
 
 export type Audience = "STUDENT" | "PROFESSIONAL" | "INSTITUTION";

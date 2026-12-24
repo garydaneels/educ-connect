@@ -16,7 +16,7 @@ async function unsubscribe(req: NextRequest) {
   const userId = req.nextUrl.searchParams.get("u") ?? "";
   const token = req.nextUrl.searchParams.get("t") ?? "";
   if (!userId || !token || !isValidUnsubscribe(userId, token)) {
-    return page("Lien invalide", "Ce lien de désabonnement n'est pas valide. Contactez-nous à contact@educonnect.be.", 400);
+    return page("Lien invalide", "Ce lien de désabonnement n'est pas valide. Contactez-nous à edu-connect@outlook.be.", 400);
   }
   const user = await prisma.user.findUnique({ where: { id: userId }, select: { id: true } });
   if (user) {

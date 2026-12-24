@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
-import { useSession } from "next-auth/react";
+import { useSession, signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -17,6 +17,10 @@ interface EmailPrefs {
 export default function SettingsPage() {
   const { data: session, status } = useSession();
   const router = useRouter();
+  const [showDelete, setShowDelete] = useState(false);
+  const [delPassword, setDelPassword] = useState("");
+  const [delLoading, setDelLoading] = useState(false);
+  const [delError, setDelError] = useState("");
   const user = session?.user as { id?: string; role?: string; name?: string; email?: string } | undefined;
 
   const [current, setCurrent] = useState("");
@@ -215,6 +219,67 @@ export default function SettingsPage() {
             </button>
           </form>
         </div>
+
+        {/* Mes données */}
+        <div className="bg-white rounded-2xl border border-stone-100 shadow-sm p-6">
+          <h2 className="text-base font-medium text-stone-900 mb-1">Mes données</h2>
+          <p className="text-sm text-stone-500 mb-4">Téléchargez une copie de vos données personnelles au format JSON.</p>
+          <a href="/api/account" download
+            className="inline-block border border-stone-200 hover:bg-stone-50 text-stone-900 px-5 h-10 leading-10 rounded-xl text-sm font-medium transition-colors">
+            Télécharger mes données
+          </a>
+        </div>
+
+        {/* Suppression du compte (étudiants et chercheurs d'emploi) */}
+        {(user?.role === "STUDENT" || user?.role === "PROFESSIONAL") && (
+          <div className="bg-white rounded-2xl border border-red-100 shadow-sm p-6">
+            <h2 className="text-base font-medium text-stone-900 mb-1">Supprimer mon compte</h2>
+            <p className="text-sm text-stone-500 mb-4">
+              Cette action est définitive : votre profil, vos candidatures et vos fichiers seront supprimés.
+            </p>
+            {!showDelete ? (
+              <button type="button" onClick={() => setShowDelete(true)}
+                className="border border-red-200 text-red-700 hover:bg-red-50 px-5 h-10 rounded-xl text-sm font-medium transition-colors">
+                Supprimer mon compte
+              </button>
+            ) : (
+              <form
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  setDelLoading(true);
+                  setDelError("");
+                  const res = await fetch("/api/account", {
+                    method: "DELETE",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ password: delPassword }),
+                  });
+                  setDelLoading(false);
+                  if (res.ok) {
+                    await signOut({ callbackUrl: "/" });
+                    return;
+                  }
+                  const err = await res.json().catch(() => ({}));
+                  setDelError(err.error || "Suppression impossible");
+                }}
+                className="space-y-3 max-w-sm">
+                <input type="password" required value={delPassword} onChange={e => setDelPassword(e.target.value)}
+                  placeholder="Votre mot de passe actuel"
+                  className="w-full border border-stone-200 rounded-xl px-4 py-2.5 text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-red-200" />
+                {delError && <p className="text-sm text-red-600">{delError}</p>}
+                <div className="flex gap-3">
+                  <button type="submit" disabled={delLoading || !delPassword}
+                    className="bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white px-5 h-10 rounded-xl text-sm font-medium transition-colors">
+                    {delLoading ? "Suppression…" : "Supprimer définitivement"}
+                  </button>
+                  <button type="button" onClick={() => { setShowDelete(false); setDelPassword(""); setDelError(""); }}
+                    className="border border-stone-200 text-stone-700 px-5 h-10 rounded-xl text-sm font-medium">
+                    Annuler
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+        )}
       </main>
       <Footer />
     </div>

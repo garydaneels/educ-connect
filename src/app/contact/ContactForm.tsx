@@ -31,7 +31,7 @@ export default function ContactForm() {
     if (res.ok) {
       setSent(true);
     } else {
-      setError("Une erreur est survenue. Réessayez ou écrivez directement à contact@educonnect.be");
+      setError("Une erreur est survenue. Réessayez ou écrivez directement à edu-connect@outlook.be");
     }
     setLoading(false);
   }

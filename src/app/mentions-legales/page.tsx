@@ -30,8 +30,8 @@ export default function MentionsLegalesPage() {
             <p>Numéro de TVA : [À COMPLÉTER, ou mention « non assujetti »]</p>
             <p>
               Contact :{" "}
-              <a href="mailto:contact@educonnect.be" className="text-orange-600 hover:underline">
-                contact@educonnect.be
+              <a href="mailto:edu-connect@outlook.be" className="text-orange-600 hover:underline">
+                edu-connect@outlook.be
               </a>
             </p>
           </section>

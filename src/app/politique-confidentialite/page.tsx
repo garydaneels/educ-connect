@@ -28,8 +28,8 @@ export default function PolitiqueConfidentialitePage() {
             <p>
               Le responsable du traitement des données personnelles collectées via Educ-Connect est l'exploitant
               de la plateforme, joignable à l'adresse{" "}
-              <a href="mailto:contact@educonnect.be" className="text-orange-600 hover:underline">
-                contact@educonnect.be
+              <a href="mailto:edu-connect@outlook.be" className="text-orange-600 hover:underline">
+                edu-connect@outlook.be
               </a>.
             </p>
           </section>
@@ -132,7 +132,7 @@ export default function PolitiqueConfidentialitePage() {
             </div>
             <p className="mt-4 text-sm">
               Pour exercer ces droits, contactez-nous à{" "}
-              <a href="mailto:contact@educonnect.be" className="text-orange-600 hover:underline">contact@educonnect.be</a>.
+              <a href="mailto:edu-connect@outlook.be" className="text-orange-600 hover:underline">edu-connect@outlook.be</a>.
               Vous pouvez également introduire une réclamation auprès de l'
               <a href="https://www.autoriteprotectiondonnees.be" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:underline">
                 Autorité de protection des données (APD)
@@ -153,8 +153,8 @@ export default function PolitiqueConfidentialitePage() {
             <h2 className="text-lg font-medium text-stone-900 mb-3">10. Contact</h2>
             <p>
               Pour toute question relative à la présente politique :{" "}
-              <a href="mailto:contact@educonnect.be" className="text-orange-600 hover:underline">
-                contact@educonnect.be
+              <a href="mailto:edu-connect@outlook.be" className="text-orange-600 hover:underline">
+                edu-connect@outlook.be
               </a>
             </p>
           </section>

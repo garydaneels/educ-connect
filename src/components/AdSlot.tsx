@@ -28,7 +28,7 @@ export function AdSlot({ slotId, format = "auto", className = "" }: Props) {
           <p className="text-[10px] font-medium text-stone-400 uppercase tracking-widest mb-1">Publicité</p>
           <p className="text-xs text-stone-500 mb-2">Votre annonce ici — 300 × 250 px</p>
           <a
-            href="mailto:contact@educonnect.be?subject=Publicité Educ-Connect"
+            href="mailto:edu-connect@outlook.be?subject=Publicité Educ-Connect"
             className="text-xs text-orange-500 hover:text-orange-700 underline font-medium"
           >
             Annoncez sur Educ-Connect →

@@ -105,8 +105,8 @@ export default function CGUPage() {
             <h2 className="text-lg font-medium text-stone-900 mb-3">9. Contact</h2>
             <p>
               Pour toute question relative aux présentes conditions :{" "}
-              <a href="mailto:contact@educonnect.be" className="text-orange-600 hover:underline">
-                contact@educonnect.be
+              <a href="mailto:edu-connect@outlook.be" className="text-orange-600 hover:underline">
+                edu-connect@outlook.be
               </a>
             </p>
           </section>

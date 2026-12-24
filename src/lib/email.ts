@@ -28,8 +28,8 @@ function escapeHtml(s: string): string {
     .replace(/'/g, "&#39;");
 }
 
-const FROM = process.env.EMAIL_FROM || "noreply@educonnect.be";
-const ADMIN = process.env.ADMIN_EMAIL || "admin@educonnect.be";
+const FROM = process.env.EMAIL_FROM || "noreply@educ-connect.be";
+const ADMIN = process.env.ADMIN_EMAIL || "admin@educ-connect.be";
 const BASE = process.env.NEXTAUTH_URL || "http://localhost:3000";
 if (process.env.NODE_ENV === "production" && (!process.env.NEXTAUTH_URL || process.env.NEXTAUTH_URL.includes("localhost"))) {
   console.warn("[email] NEXTAUTH_URL is not set or points to localhost — email links will be broken in production");
@@ -383,7 +383,7 @@ export async function sendSubscriptionExpiry(to: string, name: string, instituti
       <p style="margin:6px 0 0;">Après cette date, votre institution ne sera plus visible par les étudiants.</p>
     </div>
     <p style="color:#57534e;font-size:14px;line-height:1.6;">
-      Pour renouveler, contactez-nous à <a href="mailto:contact@educonnect.be" style="color:#0369a1;">contact@educonnect.be</a> ou rendez-vous dans votre espace membre.
+      Pour renouveler, contactez-nous à <a href="mailto:edu-connect@outlook.be" style="color:#0369a1;">edu-connect@outlook.be</a> ou rendez-vous dans votre espace membre.
     </p>
     ${btn(`${BASE}/institution/membership`, "Renouveler mon abonnement →", "#d97706")}
   `;
@@ -475,7 +475,7 @@ export async function sendInvoiceEmail(opts: {
 
     <p style="color:#64748b;font-size:13px;line-height:1.7;">
       Educ-Connect est une association sans but lucratif (ASBL). Ce document tient lieu de reçu officiel pour votre comptabilité.
-      Pour toute question, contactez <a href="mailto:contact@educonnect.be" style="color:#0369a1;">contact@educonnect.be</a>.
+      Pour toute question, contactez <a href="mailto:edu-connect@outlook.be" style="color:#0369a1;">edu-connect@outlook.be</a>.
     </p>
 
     ${btn(`${BASE}/institution/billing`, "Voir mon abonnement →")}

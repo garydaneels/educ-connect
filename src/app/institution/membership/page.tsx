@@ -264,7 +264,7 @@ function MembershipContent() {
             ))}
           </div>
           <p className="text-xs text-stone-500 mt-3">
-            Envoyez confirmation à <a href="mailto:contact@educonnect.be" className="text-sky-600 underline">contact@educonnect.be</a> avec la référence <strong>{refVirement}</strong>.
+            Envoyez confirmation à <a href="mailto:edu-connect@outlook.be" className="text-sky-600 underline">edu-connect@outlook.be</a> avec la référence <strong>{refVirement}</strong>.
           </p>
         </div>
       )}
@@ -496,7 +496,7 @@ function MembershipContent() {
                   </div>
                   <p className="text-sm text-stone-500 mb-5">
                     Après votre virement, envoyez une confirmation à{" "}
-                    <a href="mailto:contact@educonnect.be" className="text-sky-600 underline">contact@educonnect.be</a>{" "}
+                    <a href="mailto:edu-connect@outlook.be" className="text-sky-600 underline">edu-connect@outlook.be</a>{" "}
                     avec votre référence <strong>{refVirement}</strong>.
                   </p>
 

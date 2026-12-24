@@ -10,7 +10,7 @@ export function Footer() {
           <Link href="/mentions-legales" className="hover:text-stone-800 transition-colors">Mentions légales</Link>
           <Link href="/politique-confidentialite" className="hover:text-stone-800 transition-colors">Politique de confidentialité</Link>
           <Link href="/contact" className="hover:text-stone-800 transition-colors">Contact</Link>
-          <a href="mailto:contact@educonnect.be" className="hover:text-stone-800 transition-colors">contact@educonnect.be</a>
+          <a href="mailto:edu-connect@outlook.be" className="hover:text-stone-800 transition-colors">edu-connect@outlook.be</a>
         </nav>
       </div>
     </footer>

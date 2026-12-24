@@ -29,7 +29,7 @@ export default function ContactPage() {
           {/* Infos de contact */}
           <div className="space-y-5">
             {[
-              { icon: "✉️", label: "Email", value: "contact@educonnect.be", href: "mailto:contact@educonnect.be" },
+              { icon: "✉️", label: "Email", value: "edu-connect@outlook.be", href: "mailto:edu-connect@outlook.be" },
               { icon: "🕐", label: "Délai de réponse", value: "Sous 48h ouvrables", href: null },
               { icon: "🌍", label: "Zone couverte", value: "Belgique francophone", href: null },
             ].map(({ icon, label, value, href }) => (
