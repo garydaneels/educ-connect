@@ -67,7 +67,7 @@ const stageStatusConfig: Record<string, { label: string; bg: string; text: strin
 const jobStatusConfig: Record<string, { label: string; bg: string; text: string; dot: string }> = {
   PENDING:   { label: "Nouveau",   bg: "bg-amber-50",   text: "text-amber-700",   dot: "bg-amber-400" },
   REVIEWED:  { label: "Vu",        bg: "bg-blue-50",    text: "text-blue-700",    dot: "bg-blue-400" },
-  CONTACTED: { label: "Contacté",  bg: "bg-green-50",   text: "text-green-700",   dot: "bg-green-500" },
+  CONTACTED: { label: "Acceptée",  bg: "bg-green-50",   text: "text-green-700",   dot: "bg-green-500" },
   REJECTED:  { label: "Refusé",    bg: "bg-red-50",     text: "text-red-600",     dot: "bg-red-400" },
 };
 
@@ -394,7 +394,7 @@ export default function InstitutionApplicationsPage() {
               <h3 className="text-base font-semibold text-stone-900">Accepter ce candidat ?</h3>
             </div>
             <p className="text-sm text-stone-600 leading-relaxed mb-6">
-              Êtes-vous sûr ? Le post disparaîtra de vos candidatures et le candidat sera marqué comme contacté.
+              Êtes-vous sûr ? Le candidat.e sera marqué.e comme accepté.e et l&apos;offre sera retirée de la publication.
             </p>
             <div className="flex gap-3">
               <button onClick={() => setJobConfirmModal(null)}
@@ -415,7 +415,7 @@ export default function InstitutionApplicationsPage() {
               <h3 className="text-base font-semibold text-stone-900">Accepter ce candidat ?</h3>
             </div>
             <p className="text-sm text-stone-600 leading-relaxed mb-6">
-              Êtes-vous sûr ? Le post disparaîtra de vos candidatures et le candidat sera marqué comme contacté.
+              Êtes-vous sûr ? Le candidat.e sera marqué.e comme accepté.e et l&apos;offre sera retirée de la publication.
             </p>
             <div className="flex gap-3">
               <button onClick={() => setStudentJobConfirmModal(null)}

@@ -37,6 +37,7 @@ interface InstitutionAdmin {
   email?: string;
   website?: string;
   createdAt: string;
+  isFounder?: boolean;
   boosted?: boolean;
   boostEndDate?: string;
   subscription: InstitutionSub | null;
@@ -126,6 +127,7 @@ export default function AdminPage() {
   const [editContactEmail, setEditContactEmail] = useState("");
   const [editWebsite, setEditWebsite] = useState("");
   const [editNewCode, setEditNewCode] = useState("");
+  const [editFounder, setEditFounder] = useState(false);
 
   // Ouvre l'onglet demandé dans l'URL (ex. retour depuis une fiche utilisateur)
   useEffect(() => {
@@ -394,6 +396,7 @@ export default function AdminPage() {
     setEditPhone(inst.phone || "");
     setEditContactEmail(inst.email || "");
     setEditWebsite(inst.website || "");
+    setEditFounder(!!inst.isFounder);
     setEditNewCode("");
   }
 
@@ -405,7 +408,7 @@ export default function AdminPage() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         name: editName, commune: editCommune, address: editAddress,
-        phone: editPhone, email: editContactEmail, website: editWebsite,
+        phone: editPhone, email: editContactEmail, website: editWebsite, isFounder: editFounder,
         ...(editNewCode ? { newCode: editNewCode } : {}),
       }),
     });
@@ -1203,6 +1206,13 @@ export default function AdminPage() {
                     className="w-full border border-stone-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-stone-400" />
                 </div>
               </div>
+              <label className="flex items-start gap-3 border border-stone-200 rounded-xl p-3 cursor-pointer">
+                <input type="checkbox" checked={editFounder} onChange={e => setEditFounder(e.target.checked)} className="mt-0.5" />
+                <span className="text-sm text-stone-700">
+                  <span className="font-medium">Institution fondatrice</span>
+                  <span className="block text-xs text-stone-500">Abonnement annuel à 75 € HT au lieu de 100 € HT.</span>
+                </span>
+              </label>
               <div className="border-t border-stone-100 pt-4">
                 <p className="text-xs font-medium text-stone-400 uppercase tracking-wide mb-3">Réinitialiser le code d'accès</p>
                 <input type="text" value={editNewCode} onChange={e => setEditNewCode(e.target.value)} placeholder="Laisser vide pour ne pas changer"

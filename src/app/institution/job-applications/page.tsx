@@ -21,6 +21,13 @@ interface JobApplication {
   };
 }
 
+const JOB_APP_BADGE: Record<string, { label: string; cls: string }> = {
+  PENDING: { label: "En attente", cls: "bg-amber-50 text-amber-700" },
+  REVIEWED: { label: "Vue", cls: "bg-blue-50 text-blue-700" },
+  CONTACTED: { label: "Acceptée", cls: "bg-green-50 text-green-700" },
+  REJECTED: { label: "Refusée", cls: "bg-red-50 text-red-600" },
+};
+
 export default function JobApplicationsPage() {
   const { data: session, status } = useSession();
   const router = useRouter();
@@ -78,11 +85,9 @@ export default function JobApplicationsPage() {
                     {app.phone && <p className="text-sm text-stone-600">📱 {app.phone}</p>}
                   </div>
                   <span className={`px-3 py-1 rounded-full text-xs font-medium ${
-                    app.status === "PENDING"
-                      ? "bg-amber-50 text-amber-700"
-                      : "bg-green-50 text-green-700"
+                    (JOB_APP_BADGE[app.status] ?? JOB_APP_BADGE.PENDING).cls
                   }`}>
-                    {app.status === "PENDING" ? "En attente" : "Acceptée"}
+                    {(JOB_APP_BADGE[app.status] ?? JOB_APP_BADGE.PENDING).label}
                   </span>
                 </div>
 

@@ -19,9 +19,17 @@ interface Subscription {
 }
 
 interface Institution {
+  isFounder?: boolean;
   id: string;
   name: string;
   subscription?: Subscription | null;
+}
+
+// Tarif fondatrice (abonnement annuel) : 75 € HT au lieu de 100 € HT
+const FOUNDER_ANNUAL_PRICE = 75;
+
+function planPriceFor(planKey: string, price: number, isFounder?: boolean): number {
+  return planKey === "ANNUAL" && isFounder ? FOUNDER_ANNUAL_PRICE : price;
 }
 
 const PLANS = [
@@ -30,8 +38,8 @@ const PLANS = [
     icon: "🗓️",
     label: "Annuel",
     period: "12 mois",
-    price: 180,
-    priceUnit: "/ an",
+    price: 100,
+    priceUnit: "/ an HT",
     desc: "12 mois consécutifs dès l'activation",
     highlight: true,
     color: "orange",
@@ -42,7 +50,7 @@ const PLANS = [
     label: "Scolaire",
     period: "Sept → Juin",
     price: 150,
-    priceUnit: "/ an scolaire",
+    priceUnit: "/ an scolaire HT",
     desc: "Calqué sur l'année académique belge (prorata 10 mois)",
     highlight: false,
     color: "emerald",
@@ -159,8 +167,9 @@ function MembershipContent() {
 
   const subscription = institution?.subscription;
   const selectedPlanData = PLANS.find(p => p.key === selectedPlan);
+  const selectedPlanPrice = selectedPlanData ? planPriceFor(selectedPlanData.key, selectedPlanData.price, institution?.isFounder) : 0;
   const jobOffersCost = jobOffersAddonPacks * JOB_OFFERS_ADDON_PRICE.price;
-  const subtotal = selectedPlanData ? selectedPlanData.price + jobOffersCost : 0;
+  const subtotal = selectedPlanData ? selectedPlanPrice + jobOffersCost : 0;
   const vat = exemptFromVAT ? 0 : Math.round(subtotal * 0.21 * 100) / 100;
   const totalPrice = subtotal + vat;
   const refVirement = subscription?.paymentReference || "EDUC-XXXXXXXX";
@@ -405,7 +414,7 @@ function MembershipContent() {
                         )}
                         <p className="text-sm mb-4 flex-1 text-stone-600">{plan.desc}</p>
                         <div className="border-t border-stone-200 pt-4 mb-4">
-                          <p className={`text-3xl font-bold mb-1 ${config.accent}`}>{plan.price}€</p>
+                          <p className={`text-3xl font-bold mb-1 ${config.accent}`}>{planPriceFor(plan.key, plan.price, institution?.isFounder)}€</p>
                           <p className="text-xs text-stone-500">{plan.priceUnit}</p>
                         </div>
                         <div className={`rounded-lg py-2 px-3 text-sm font-medium text-center transition-all ${active ? `${config.buttonBg} text-white font-semibold` : `${config.accentBg} ${config.accent}`}`}>
@@ -506,7 +515,7 @@ function MembershipContent() {
                       <div className="space-y-2 mb-4">
                         <div className="flex justify-between text-sm">
                           <span className="text-stone-500">{selectedPlanData?.label} ({selectedPlanData?.period})</span>
-                          <span className="font-medium text-stone-900">{selectedPlanData?.price} €</span>
+                          <span className="font-medium text-stone-900">{selectedPlanPrice} €</span>
                         </div>
                         {jobOffersAddonPacks > 0 && (
                           <div className="flex justify-between text-sm">

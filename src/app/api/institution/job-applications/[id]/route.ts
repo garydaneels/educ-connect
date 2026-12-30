@@ -22,12 +22,31 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
 
   const app = await prisma.jobApplication.findUnique({
     where: { id },
-    include: { jobOffer: { select: { institutionId: true } } },
+    include: { jobOffer: { select: { id: true, institutionId: true, status: true } } },
   });
   if (!app || app.jobOffer.institutionId !== institution.id) {
     return NextResponse.json({ error: "Introuvable" }, { status: 404 });
   }
 
-  const updated = await prisma.jobApplication.update({ where: { id }, data: { status } });
+  // Candidature acceptée (CONTACTED) : l'offre (emploi ou job étudiant) est retirée de la publication.
+  // Elle est conservée en base, jamais supprimée.
+  const offer = app.jobOffer;
+
+  const updated = await prisma.$transaction(async (tx) => {
+    const result = await tx.jobApplication.update({ where: { id }, data: { status } });
+    if (status === "CONTACTED") {
+      await tx.jobOffer.update({ where: { id: offer.id }, data: { status: "FILLED" } });
+    } else if (app.status === "CONTACTED") {
+      // Candidature plus acceptée : on rouvre l'offre si aucune autre candidature n'est acceptée
+      const otherAccepted = await tx.jobApplication.count({
+        where: { jobOfferId: offer.id, status: "CONTACTED", id: { not: id } },
+      });
+      if (otherAccepted === 0 && offer.status === "FILLED") {
+        await tx.jobOffer.update({ where: { id: offer.id }, data: { status: "ACTIVE" } });
+      }
+    }
+    return result;
+  });
+
   return NextResponse.json(updated);
 }

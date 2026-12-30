@@ -124,6 +124,7 @@ export async function GET() {
         website: inst.website,
         createdAt: inst.createdAt,
         boosted: inst.boosted,
+        isFounder: inst.isFounder,
         boostEndDate: inst.boostEndDate,
         subscription: inst.subscription
           ? { id: inst.subscription.id, status: inst.subscription.status, plan: inst.subscription.plan, jobsAddonPacks: inst.subscription.jobsAddonPacks, jobOffersAddonPacks: inst.subscription.jobOffersAddonPacks, endDate: inst.subscription.endDate }

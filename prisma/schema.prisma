@@ -148,6 +148,7 @@ model Institution {
 
   slots        InternshipSlot[]
   applications Application[]
+  isFounder     Boolean      @default(false) // Institution fondatrice : tarif annuel 75 € HT au lieu de 100 € HT
   subscription Subscription?
   jobOffers    JobOffer[]
   interests    InstitutionInterest[]

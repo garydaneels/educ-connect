@@ -28,6 +28,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
       phone: data.phone ?? institution.phone,
       email: data.email ?? institution.email,
       website: data.website ?? institution.website,
+      isFounder: typeof data.isFounder === "boolean" ? data.isFounder : institution.isFounder,
     },
   });
 
