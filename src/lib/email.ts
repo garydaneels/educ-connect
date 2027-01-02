@@ -94,7 +94,7 @@ export async function sendWelcomeInstitution(to: string, name: string, instituti
     </p>
     <div style="background:#fef3c7;border:1px solid #fde68a;border-radius:12px;padding:16px 20px;margin:20px 0;">
       <p style="margin:0;font-size:14px;color:#92400e;font-weight:600;">⏳ Prochaine étape</p>
-      <p style="margin:6px 0 0;font-size:14px;color:#78350f;">Souscrivez à un abonnement (100 € HT/an ou 150 € HT scolaire) pour apparaître dans les recherches des étudiants.</p>
+      <p style="margin:6px 0 0;font-size:14px;color:#78350f;">Souscrivez à un abonnement (120 € HT/an ou 100 € HT par année scolaire) pour apparaître dans les recherches des étudiants.</p>
     </div>
     <ul style="color:#57534e;font-size:14px;line-height:2;padding-left:20px;">
       <li>Complétez la fiche de votre institution</li>
@@ -600,7 +600,7 @@ export async function sendSubscriptionPendingToAdmin(institutionName: string, in
       <div><strong>Institution :</strong> ${institutionName}</div>
       <div><strong>Email :</strong> ${institutionEmail}</div>
       <div><strong>Plan :</strong> ${plan}</div>
-      <div><strong>Montant :</strong> ${price},00 €</div>
+      <div><strong>Montant HT :</strong> ${price},00 € HT</div>
       <div><strong>Communication :</strong> <span style="font-family:monospace;font-weight:600;">${communication}</span></div>
       <div><strong>Date :</strong> ${new Date().toLocaleString("fr-BE")}</div>
     </div>

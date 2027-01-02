@@ -65,8 +65,8 @@ const subStatus: Record<string, { label: string; color: string; dot: string }> =
 };
 
 const planLabel: Record<string, string> = {
-  ANNUAL:    "Annuel (12 mois — 199,99€)",
-  SCHOOL:    "Scolaire (sept → juin — 166,66€)",
+  ANNUAL:    "Annuel (12 mois — 120 € HT)",
+  SCHOOL:    "Scolaire (sept → juin — 100 € HT)",
 };
 
 /* ── Page ───────────────────────────────────────────────────────────────── */
@@ -930,7 +930,7 @@ export default function AdminPage() {
                               <div className="bg-sky-50 border border-sky-200 rounded-lg p-2.5">
                                 <p className="text-xs text-sky-700 font-medium">🎯 Offres d'emploi</p>
                                 <p className="text-sm font-bold text-sky-800 mt-0.5">{req.jobOffersAddonPacks} pack{req.jobOffersAddonPacks > 1 ? 's' : ''}</p>
-                                <p className="text-xs text-sky-600 mt-1">{req.jobOffersAddonPacks} slot{req.jobOffersAddonPacks > 1 ? 's' : ''} (75€/offre)</p>
+                                <p className="text-xs text-sky-600 mt-1">{req.jobOffersAddonPacks} slot{req.jobOffersAddonPacks > 1 ? 's' : ''} (75 € HT/offre)</p>
                               </div>
                             )}
                           </div>
@@ -1037,8 +1037,8 @@ export default function AdminPage() {
                 <label className="block text-xs font-medium text-stone-500 mb-2">Formule</label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {[
-                    { key: "ANNUAL",    label: "Annuel",      sub: "12 mois — 199,99€" },
-                    { key: "SCHOOL",    label: "Scolaire",    sub: "Sept → Juin — 166,66€" },
+                    { key: "ANNUAL",    label: "Annuel",      sub: "12 mois — 120 € HT" },
+                    { key: "SCHOOL",    label: "Scolaire",    sub: "Sept → Juin — 100 € HT" },
                   ].map(p => (
                     <button key={p.key} onClick={() => setActivatePlan(p.key)}
                       className={`text-left px-4 py-3 rounded-xl border-2 transition-all ${
@@ -1072,7 +1072,7 @@ export default function AdminPage() {
               <div className="flex items-center justify-between px-4 py-3 rounded-xl border border-sky-200 bg-sky-50">
                 <div>
                   <p className="text-sm font-medium text-stone-900">🎯 Offres d'emploi</p>
-                  <p className="text-xs text-stone-600">75€ par offre (1 slot)</p>
+                  <p className="text-xs text-stone-600">75 € HT par offre (1 slot)</p>
                 </div>
                 <div className="flex items-center gap-2">
                   <button onClick={() => setActivateJobOffersAddonPacks(Math.max(0, activateJobOffersAddonPacks - 1))}
@@ -1210,7 +1210,7 @@ export default function AdminPage() {
                 <input type="checkbox" checked={editFounder} onChange={e => setEditFounder(e.target.checked)} className="mt-0.5" />
                 <span className="text-sm text-stone-700">
                   <span className="font-medium">Institution fondatrice</span>
-                  <span className="block text-xs text-stone-500">Abonnement annuel à 75 € HT au lieu de 100 € HT.</span>
+                  <span className="block text-xs text-stone-500">Abonnement annuel à 75 € HT au lieu de 120 € HT.</span>
                 </span>
               </label>
               <div className="border-t border-stone-100 pt-4">

@@ -25,7 +25,7 @@ interface Institution {
   subscription?: Subscription | null;
 }
 
-// Tarif fondatrice (abonnement annuel) : 75 € HT au lieu de 100 € HT
+// Tarif fondatrice (abonnement annuel) : 75 € HT au lieu de 120 € HT
 const FOUNDER_ANNUAL_PRICE = 75;
 
 function planPriceFor(planKey: string, price: number, isFounder?: boolean): number {
@@ -38,7 +38,7 @@ const PLANS = [
     icon: "🗓️",
     label: "Annuel",
     period: "12 mois",
-    price: 100,
+    price: 120,
     priceUnit: "/ an HT",
     desc: "12 mois consécutifs dès l'activation",
     highlight: true,
@@ -49,7 +49,7 @@ const PLANS = [
     icon: "🏫",
     label: "Scolaire",
     period: "Sept → Juin",
-    price: 150,
+    price: 100,
     priceUnit: "/ an scolaire HT",
     desc: "Calqué sur l'année académique belge (prorata 10 mois)",
     highlight: false,
@@ -58,7 +58,7 @@ const PLANS = [
 ];
 
 // Jobs étudiants : inclus et illimités dans l'abonnement. Offres d'emploi : 75 € par offre.
-const JOB_OFFERS_ADDON_PRICE = { price: 75, label: "+75 €" };
+const JOB_OFFERS_ADDON_PRICE = { price: 75, label: "+75 € HT" };
 
 const PLAN_LABELS: Record<string, string> = {
   MONTHLY:   "Mensuel",
@@ -170,8 +170,6 @@ function MembershipContent() {
   const selectedPlanPrice = selectedPlanData ? planPriceFor(selectedPlanData.key, selectedPlanData.price, institution?.isFounder) : 0;
   const jobOffersCost = jobOffersAddonPacks * JOB_OFFERS_ADDON_PRICE.price;
   const subtotal = selectedPlanData ? selectedPlanPrice + jobOffersCost : 0;
-  const vat = exemptFromVAT ? 0 : Math.round(subtotal * 0.21 * 100) / 100;
-  const totalPrice = subtotal + vat;
   const refVirement = subscription?.paymentReference || "EDUC-XXXXXXXX";
 
   if (status === "loading" || loading) return null;
@@ -313,7 +311,7 @@ function MembershipContent() {
                       <button onClick={() => setJobOffersAddonPacks(jobOffersAddonPacks + 1)}
                         className="w-10 h-10 rounded-lg bg-sky-100 text-sky-700 hover:bg-sky-200 transition-colors flex items-center justify-center font-bold text-lg">+</button>
                     </div>
-                    <p className="font-semibold text-sky-700 text-lg">{jobOffersAddonPacks * 75}€</p>
+                    <p className="font-semibold text-sky-700 text-lg">{jobOffersAddonPacks * 75} € HT</p>
                   </div>
                 </div>
               </div>
@@ -327,25 +325,23 @@ function MembershipContent() {
                     {jobOffersAddonPacks > 0 && (
                       <div className="flex justify-between text-sm">
                         <span className="text-stone-500">🎯 Offres d'emploi ({jobOffersAddonPacks} pack{jobOffersAddonPacks > 1 ? 's' : ''})</span>
-                        <span className="font-medium text-stone-900">{jobOffersAddonPacks * 75} €</span>
+                        <span className="font-medium text-stone-900">{jobOffersAddonPacks * 75} € HT</span>
                       </div>
                     )}
-                    <div className="flex justify-between text-sm text-stone-400">
-                      <span>TVA ({exemptFromVAT ? "0% — Exonéré" : "21%"})</span>
-                      <span>{Math.round((jobOffersAddonPacks * 75) * (exemptFromVAT ? 0 : 0.21) * 100) / 100} €</span>
-                    </div>
                     <div className="flex justify-between font-medium text-stone-900 pt-2 border-t border-stone-100">
-                      <span>Total</span>
-                      <span className="text-lg">{Math.round(((jobOffersAddonPacks * 75) * (exemptFromVAT ? 1 : 1.21)) * 100) / 100} €</span>
+                      <span>Total HT</span>
+                      <span className="text-lg">{jobOffersAddonPacks * 75} € HT</span>
                     </div>
+                    <p className="text-xs text-stone-500">{exemptFromVAT ? "Prix hors TVA. Institution non assujettie à la TVA." : "Prix hors TVA. La TVA de 21 % s'ajoute si votre institution y est assujettie."}</p>
                   </div>
 
+                  <p className="text-xs text-stone-500 mb-2">Montant indiqué hors TVA. Si votre institution est assujettie à la TVA, ajoutez 21 %.</p>
                   <div className="bg-stone-50 border border-stone-200 rounded-xl p-4 space-y-2 text-sm mb-5">
                     {[
                       { label: "Bénéficiaire", value: "Westinser ASBL" },
                       { label: "IBAN",          value: "BE21 3750 0054 5303" },
                       { label: "BIC / SWIFT",   value: "GEBABEBB" },
-                      { label: "Montant",       value: `${Math.round(((jobOffersAddonPacks * 75) * (exemptFromVAT ? 1 : 1.21)) * 100) / 100},00 €` },
+                      { label: "Montant",       value: `${jobOffersAddonPacks * 75},00 € HT` },
                       { label: "Communication", value: `${subscription?.paymentReference || "EDUC-XXXXXXXX"}-ADDON`, highlight: true },
                     ].map(row => (
                       <div key={row.label} className={`flex justify-between items-center py-2.5 px-3 rounded-lg ${(row as { highlight?: boolean }).highlight ? "bg-amber-50 border border-amber-200" : "bg-white border border-stone-100"}`}>
@@ -450,7 +446,7 @@ function MembershipContent() {
                         <button onClick={() => setJobOffersAddonPacks(jobOffersAddonPacks + 1)}
                           className="w-10 h-10 rounded-lg bg-sky-100 text-sky-700 hover:bg-sky-200 transition-colors flex items-center justify-center font-bold text-lg">+</button>
                       </div>
-                      <p className="font-semibold text-sky-700 text-lg">{jobOffersAddonPacks * 75}€</p>
+                      <p className="font-semibold text-sky-700 text-lg">{jobOffersAddonPacks * 75} € HT</p>
                     </div>
                   </div>
                 </div>
@@ -491,7 +487,7 @@ function MembershipContent() {
                       { label: "Bénéficiaire", value: "Westinser ASBL" },
                       { label: "IBAN",          value: "BE21 3750 0054 5303" },
                       { label: "BIC / SWIFT",   value: "GEBABEBB" },
-                      { label: "Montant",       value: selectedPlanData ? `${totalPrice},00 €` : "—" },
+                      { label: "Montant",       value: selectedPlanData ? `${subtotal},00 € HT` : "—" },
                       { label: "Communication", value: refVirement, highlight: true },
                     ].map(row => (
                       <div key={row.label} className={`flex justify-between items-center py-2.5 px-4 rounded-xl text-sm ${(row as { highlight?: boolean }).highlight ? "bg-amber-50 border border-amber-200" : "bg-stone-50"}`}>
@@ -500,6 +496,7 @@ function MembershipContent() {
                       </div>
                     ))}
                   </div>
+                  <p className="text-xs text-stone-500 mb-4">Montant indiqué hors TVA. Si votre institution est assujettie à la TVA, ajoutez 21 %.</p>
                   <div className="bg-sky-50 border border-sky-200 rounded-xl px-4 py-3 text-sm text-sky-700 mb-5">
                     ⚠️ <strong>Important :</strong> mentionnez bien la communication <strong>{refVirement}</strong> dans votre virement.
                   </div>
@@ -515,21 +512,19 @@ function MembershipContent() {
                       <div className="space-y-2 mb-4">
                         <div className="flex justify-between text-sm">
                           <span className="text-stone-500">{selectedPlanData?.label} ({selectedPlanData?.period})</span>
-                          <span className="font-medium text-stone-900">{selectedPlanPrice} €</span>
+                          <span className="font-medium text-stone-900">{selectedPlanPrice} € HT</span>
                         </div>
                         {jobOffersAddonPacks > 0 && (
                           <div className="flex justify-between text-sm">
                             <span className="text-stone-500">🎯 Offres d'emploi ({jobOffersAddonPacks} pack{jobOffersAddonPacks > 1 ? 's' : ''})</span>
-                            <span className="font-medium text-stone-900">{jobOffersCost} €</span>
+                            <span className="font-medium text-stone-900">{jobOffersCost} € HT</span>
                           </div>
                         )}
-                        <div className="flex justify-between text-sm text-stone-400">
-                          <span>TVA ({exemptFromVAT ? "0% — Exonéré" : "21%"})</span><span>{vat} €</span>
-                        </div>
                         <div className="flex justify-between font-medium text-stone-900 pt-2 border-t border-stone-100">
-                          <span>Total</span>
-                          <span className="text-lg">{totalPrice} €</span>
+                          <span>Total HT</span>
+                          <span className="text-lg">{subtotal} € HT</span>
                         </div>
+                        <p className="text-xs text-stone-500">{exemptFromVAT ? "Prix hors TVA. Institution non assujettie à la TVA." : "Prix hors TVA. La TVA de 21 % s'ajoute si votre institution y est assujettie."}</p>
                       </div>
                       <button onClick={handleSubmit} disabled={submitting}
                         className={`w-full text-white py-3.5 rounded-xl font-medium transition-colors text-sm flex items-center justify-center gap-2 ${submitted ? "bg-green-600 hover:bg-green-700" : "bg-stone-900 hover:bg-stone-800 disabled:opacity-50"}`}>

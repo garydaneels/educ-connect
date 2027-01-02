@@ -301,8 +301,8 @@ export default function FinancesPage() {
                   { key: "MONTHLY",   color: "bg-sky-400",     label: "Mensuel (19€)" },
                   { key: "QUARTERLY", color: "bg-orange-400",  label: "Trimestriel (49€)" },
                   { key: "SEMESTER",  color: "bg-indigo-400",  label: "Semestriel (89€)" },
-                  { key: "ANNUAL",    color: "bg-violet-400",  label: "Annuel (149€)" },
-                  { key: "SCHOOL",    color: "bg-emerald-400", label: "Scolaire (109€)" },
+                  { key: "ANNUAL",    color: "bg-violet-400",  label: "Annuel (120 € HT)" },
+                  { key: "SCHOOL",    color: "bg-emerald-400", label: "Scolaire (100 € HT)" },
                 ].map(p => (
                   <div key={p.key} className="flex items-center gap-2">
                     <span className={`w-3 h-3 rounded-full ${p.color} flex-shrink-0`}></span>

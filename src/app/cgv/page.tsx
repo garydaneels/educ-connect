@@ -37,9 +37,9 @@ export default function CGVPage() {
               Les prix sont exprimés hors TVA (HT). La TVA belge de 21 % est ajoutée, sauf exonération applicable.
             </p>
             <ul className="list-disc pl-5 space-y-2">
-              <li><strong>Abonnement de base</strong> : 100 € HT par an.</li>
+              <li><strong>Abonnement de base</strong> : 120 € HT par an.</li>
               <li><strong>Institutions fondatrices</strong> : 75 € HT par an. Ce tarif est accordé aux institutions désignées comme fondatrices par Educ-Connect.</li>
-              <li><strong>Établissements scolaires</strong> : 150 € HT par année scolaire.</li>
+              <li><strong>Établissements scolaires</strong> : 100 € HT par année scolaire.</li>
               <li><strong>Offre d&apos;emploi</strong> (CDI, CDD, intérim, bénévolat) : 75 € HT par offre.</li>
               <li><strong>Jobs étudiants</strong> : inclus et sans limite de nombre dans tout abonnement actif.</li>
             </ul>

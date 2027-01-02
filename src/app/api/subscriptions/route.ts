@@ -89,15 +89,13 @@ export async function POST(req: NextRequest) {
     if (institutionWithUser) {
       // Calculer le prix total pour l'email
       const planPrices: Record<string, number> = {
-        ANNUAL: institution.isFounder ? 75 : 100, // Institutions non scolaires: 100 € HT/an (75 € pour les fondatrices)
-        SCHOOL: 150,    // Établissements scolaires: 150€ pour 10 mois
+        ANNUAL: institution.isFounder ? 75 : 120, // Institutions non scolaires: 120 € HT/an (75 € pour les fondatrices)
+        SCHOOL: 100,    // Établissements scolaires: 100€ par année scolaire (10 mois)
       };
       const basPrice = planPrices[plan] || 0;
       const jobsPrice = 0; // jobs étudiants inclus dans l'abonnement
       const jobOffersPrice = (jobOffersAddonPacks ?? 0) * 75;
       const subtotal = basPrice + jobsPrice + jobOffersPrice;
-      const vat = exemptFromVAT ? 0 : Math.round(subtotal * 0.21 * 100) / 100;
-      const totalPrice = subtotal + vat;
 
       // Email à l'institution
       await sendSubscriptionPendingToInstitution(
@@ -114,7 +112,7 @@ export async function POST(req: NextRequest) {
         institutionWithUser.user.email,
         plan,
         paymentRef,
-        totalPrice
+        subtotal
       ).catch(() => {});
     }
   } catch (e) {

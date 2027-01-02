@@ -226,7 +226,7 @@ export default function InstitutionJobsPage() {
               </div>
               <button onClick={() => router.push("/institution/membership?tab=addons")}
                 className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2.5 rounded-xl text-sm font-medium transition-colors mb-6">
-                🎯 Acheter des offres d'emploi (75 € l'offre)
+                🎯 Acheter des offres d'emploi (75 € HT l'offre)
               </button>
             </>
           )}
