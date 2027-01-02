@@ -92,8 +92,63 @@ export default function PolitiqueConfidentialitePage() {
             </p>
             <ul className="list-disc pl-5 space-y-1 text-stone-700">
               <li>Les institutions auxquelles vous postulez (nom, profil, CV, lettre de motivation)</li>
-              <li>Des prestataires techniques (hébergement, base de données, envoi d'emails, suivi des erreurs, mesure d&apos;audience), soumis à des obligations de confidentialité</li>
+              <li>Des prestataires techniques, listés ci-dessous, soumis à des obligations de confidentialité et de sécurité</li>
             </ul>
+            <p className="mt-4 mb-2">Liste des prestataires techniques :</p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-stone-200">
+                    <th className="py-2 pr-3 font-medium text-stone-900">Prestataire</th>
+                    <th className="py-2 pr-3 font-medium text-stone-900">Rôle</th>
+                    <th className="py-2 pr-3 font-medium text-stone-900">Données concernées</th>
+                    <th className="py-2 font-medium text-stone-900">Lieu de traitement</th>
+                  </tr>
+                </thead>
+                <tbody className="text-stone-700 align-top">
+                  <tr className="border-b border-stone-100">
+                    <td className="py-2 pr-3">Vercel Inc.</td>
+                    <td className="py-2 pr-3">Hébergement du site ; mesure de fréquentation sans cookie</td>
+                    <td className="py-2 pr-3">Adresse IP, pages consultées, données techniques de navigation</td>
+                    <td className="py-2">États-Unis (traitement hors UE possible)</td>
+                  </tr>
+                  <tr className="border-b border-stone-100">
+                    <td className="py-2 pr-3">Supabase</td>
+                    <td className="py-2 pr-3">Base de données ; stockage des CV et lettres de motivation</td>
+                    <td className="py-2 pr-3">Comptes, profils, candidatures, documents téléversés</td>
+                    <td className="py-2">Union européenne (Francfort), pour le stockage</td>
+                  </tr>
+                  <tr className="border-b border-stone-100">
+                    <td className="py-2 pr-3">Resend</td>
+                    <td className="py-2 pr-3">Envoi des e-mails du service</td>
+                    <td className="py-2 pr-3">Adresse e-mail du destinataire, contenu des messages</td>
+                    <td className="py-2">États-Unis (traitement hors UE possible)</td>
+                  </tr>
+                  <tr className="border-b border-stone-100">
+                    <td className="py-2 pr-3">Upstash</td>
+                    <td className="py-2 pr-3">Limitation du nombre de tentatives de connexion et de formulaires</td>
+                    <td className="py-2 pr-3">Adresse IP</td>
+                    <td className="py-2">Selon la configuration : États-Unis ou UE</td>
+                  </tr>
+                  <tr className="border-b border-stone-100">
+                    <td className="py-2 pr-3">Sentry</td>
+                    <td className="py-2 pr-3">Suivi des erreurs techniques</td>
+                    <td className="py-2 pr-3">Informations techniques sur les erreurs</td>
+                    <td className="py-2">Selon la configuration : États-Unis ou UE</td>
+                  </tr>
+                  <tr>
+                    <td className="py-2 pr-3">OpenStreetMap</td>
+                    <td className="py-2 pr-3">Affichage des cartes ; localisation des adresses des institutions</td>
+                    <td className="py-2 pr-3">Adresse IP du navigateur ; adresse des institutions</td>
+                    <td className="py-2">Hors UE possible (fondation de droit britannique)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-4">
+              Ces prestataires sont, à notre connaissance, établis hors de l&apos;Union européenne. Educ-Connect s&apos;appuie sur leurs contrats de sous-traitance, qui prévoient des garanties appropriées au sens du RGPD : clauses contractuelles types adoptées par la Commission européenne, ou décision d&apos;adéquation lorsqu&apos;elle existe. Pour recevoir le détail de ces garanties, écrivez à{" "}
+              <a href="mailto:edu-connect@outlook.be" className="text-orange-600 hover:underline">edu-connect@outlook.be</a>.
+            </p>
           </section>
 
           <section>
