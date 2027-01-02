@@ -4,6 +4,7 @@ import { useEffect, useState, Suspense } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
+import { FOUNDER_ANNUAL_PRICE, FULL_ANNUAL_PRICE } from "@/lib/founder-constants";
 
 interface Subscription {
   id: string;
@@ -26,7 +27,6 @@ interface Institution {
 }
 
 // Tarif fondatrice (abonnement annuel) : 75 € HT au lieu de 120 € HT
-const FOUNDER_ANNUAL_PRICE = 75;
 
 function planPriceFor(planKey: string, price: number, isFounder?: boolean): number {
   return planKey === "ANNUAL" && isFounder ? FOUNDER_ANNUAL_PRICE : price;
@@ -38,7 +38,7 @@ const PLANS = [
     icon: "🗓️",
     label: "Annuel",
     period: "12 mois",
-    price: 120,
+    price: FULL_ANNUAL_PRICE,
     priceUnit: "/ an HT",
     desc: "12 mois consécutifs dès l'activation",
     highlight: true,
@@ -94,6 +94,8 @@ function MembershipContent() {
   const [submitted, setSubmitted] = useState(false);
   const [showCancelConfirm, setShowCancelConfirm] = useState(false);
   const [cancelling, setCancelling] = useState(false);
+  const [founderPlaces, setFounderPlaces] = useState<{ total: number; taken: number; remaining: number } | null>(null);
+  const [founderChosen, setFounderChosen] = useState(false);
 
   useEffect(() => {
     if (status === "unauthenticated") router.push("/login");
@@ -107,6 +109,10 @@ function MembershipContent() {
       .then(data => { setInstitution(data); setLoading(false); });
   }, [status]);
 
+  useEffect(() => {
+    fetch("/api/founder-places").then(r => r.json()).then(setFounderPlaces).catch(() => {});
+  }, []);
+
   async function handleSubmit() {
     if (!selectedPlan || !institution) return;
     setSubmitting(true);
@@ -115,6 +121,7 @@ function MembershipContent() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         plan: selectedPlan,
+        founder: selectedPlan === "ANNUAL" && founderChosen,
         jobsAddonPacks,
         jobOffersAddonPacks,
         exemptFromVAT,
@@ -124,6 +131,9 @@ function MembershipContent() {
       const sub = await res.json();
       setInstitution(prev => prev ? { ...prev, subscription: sub } : null);
       setSubmitted(true);
+    } else {
+      const err = await res.json().catch(() => null);
+      alert(err?.error || "Une erreur est survenue. Réessayez.");
     }
     setSubmitting(false);
   }
@@ -167,7 +177,8 @@ function MembershipContent() {
 
   const subscription = institution?.subscription;
   const selectedPlanData = PLANS.find(p => p.key === selectedPlan);
-  const selectedPlanPrice = selectedPlanData ? planPriceFor(selectedPlanData.key, selectedPlanData.price, institution?.isFounder) : 0;
+  const founderActive = !!institution?.isFounder || (founderChosen && selectedPlan === "ANNUAL");
+  const selectedPlanPrice = selectedPlanData ? planPriceFor(selectedPlanData.key, selectedPlanData.price, founderActive) : 0;
   const jobOffersCost = jobOffersAddonPacks * JOB_OFFERS_ADDON_PRICE.price;
   const subtotal = selectedPlanData ? selectedPlanPrice + jobOffersCost : 0;
   const refVirement = subscription?.paymentReference || "EDUC-XXXXXXXX";
@@ -410,7 +421,7 @@ function MembershipContent() {
                         )}
                         <p className="text-sm mb-4 flex-1 text-stone-600">{plan.desc}</p>
                         <div className="border-t border-stone-200 pt-4 mb-4">
-                          <p className={`text-3xl font-bold mb-1 ${config.accent}`}>{planPriceFor(plan.key, plan.price, institution?.isFounder)}€</p>
+                          <p className={`text-3xl font-bold mb-1 ${config.accent}`}>{planPriceFor(plan.key, plan.price, founderActive)}€</p>
                           <p className="text-xs text-stone-500">{plan.priceUnit}</p>
                         </div>
                         <div className={`rounded-lg py-2 px-3 text-sm font-medium text-center transition-all ${active ? `${config.buttonBg} text-white font-semibold` : `${config.accentBg} ${config.accent}`}`}>
@@ -421,6 +432,23 @@ function MembershipContent() {
                   })}
                 </div>
               </section>
+
+              {selectedPlan === "ANNUAL" && !institution?.isFounder && founderPlaces && (
+                <label className={"mb-8 flex items-start gap-3 rounded-2xl border p-5 " + (founderPlaces.remaining > 0 ? "cursor-pointer border-sky-200 bg-sky-50" : "border-stone-200 bg-stone-50 opacity-70")}>
+                  <input type="checkbox" className="mt-1 h-4 w-4" checked={founderChosen} disabled={founderPlaces.remaining <= 0} onChange={e => setFounderChosen(e.target.checked)} />
+                  <span className="text-sm text-stone-700">
+                    <span className="block font-medium text-stone-900">Tarif fondateur : {FOUNDER_ANNUAL_PRICE} € HT par an</span>
+                    {founderPlaces.remaining > 0 ? (
+                      <>Places restantes : <strong>{founderPlaces.remaining}</strong> sur {founderPlaces.total}. Cochez cette case pour en bénéficier.</>
+                    ) : (
+                      <>Les {founderPlaces.total} places fondateur sont prises. Le tarif plein de {FULL_ANNUAL_PRICE} € HT par an s&apos;applique.</>
+                    )}
+                  </span>
+                </label>
+              )}
+              {selectedPlan === "ANNUAL" && institution?.isFounder && (
+                <p className="mb-8 text-sm text-sky-700">Votre institution bénéficie du tarif fondateur ({FOUNDER_ANNUAL_PRICE} € HT par an).</p>
+              )}
 
               {/* Étape 2 : Option Jobs étudiants */}
               <section className={`mb-8 transition-all duration-200 ${!selectedPlan ? "opacity-40 pointer-events-none" : ""}`}>
@@ -511,7 +539,7 @@ function MembershipContent() {
                     <div className="border-t border-stone-100 pt-5">
                       <div className="space-y-2 mb-4">
                         <div className="flex justify-between text-sm">
-                          <span className="text-stone-500">{selectedPlanData?.label} ({selectedPlanData?.period})</span>
+                          <span className="text-stone-500">{selectedPlanData?.label} ({selectedPlanData?.period}){founderActive && selectedPlan === "ANNUAL" ? " — tarif fondateur" : ""}</span>
                           <span className="font-medium text-stone-900">{selectedPlanPrice} € HT</span>
                         </div>
                         {jobOffersAddonPacks > 0 && (

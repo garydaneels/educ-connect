@@ -38,7 +38,7 @@ export default function CGVPage() {
             </p>
             <ul className="list-disc pl-5 space-y-2">
               <li><strong>Abonnement de base</strong> : 120 € HT par an.</li>
-              <li><strong>Institutions fondatrices</strong> : 75 € HT par an. Ce tarif est accordé aux institutions désignées comme fondatrices par Educ-Connect.</li>
+              <li><strong>Tarif fondateur</strong> : 75 € HT par an, limité à 20 institutions. Une place est attribuée dès que le paiement de l&apos;abonnement annuel à ce tarif est confirmé. Lorsque les 20 places sont prises, le tarif plein de 120 € HT par an s&apos;applique. Ce tarif est aussi accordé aux institutions désignées comme fondatrices par Educ-Connect.</li>
               <li><strong>Établissements scolaires</strong> : 100 € HT par année scolaire.</li>
               <li><strong>Offre d&apos;emploi</strong> (CDI, CDD, intérim, bénévolat) : 75 € HT par offre.</li>
               <li><strong>Jobs étudiants</strong> : inclus et sans limite de nombre dans tout abonnement actif.</li>

@@ -4,6 +4,8 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { generatePaymentReference } from "@/lib/payment";
 import { sendSubscriptionPendingToInstitution, sendSubscriptionPendingToAdmin } from "@/lib/email";
+import { getFounderPlaces } from "@/lib/founder-places";
+import { FOUNDER_ANNUAL_PRICE, FULL_ANNUAL_PRICE } from "@/lib/founder-constants";
 
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
@@ -15,7 +17,7 @@ export async function POST(req: NextRequest) {
   const institution = await prisma.institution.findUnique({ where: { userId: user.id } });
   if (!institution) return NextResponse.json({ error: "Institution introuvable" }, { status: 404 });
 
-  const { plan, jobsAddonPacks, jobOffersAddonPacks, exemptFromVAT } = await req.json();
+  const { plan, jobsAddonPacks, jobOffersAddonPacks, exemptFromVAT, founder } = await req.json();
 
   // Validate plan
   const validPlans = ["ANNUAL", "SCHOOL"];
@@ -38,6 +40,20 @@ export async function POST(req: NextRequest) {
   const existing = await prisma.subscription.findUnique({ where: { institutionId: institution.id } });
   if (existing && existing.status === "ACTIVE") {
     return NextResponse.json({ error: "Abonnement déjà actif" }, { status: 400 });
+  }
+
+  // Tarif fondateur : désignation admin, ou choix de l'institution tant qu'une place reste disponible
+  let founderPrice = false;
+  if (plan === "ANNUAL") {
+    if (institution.isFounder) {
+      founderPrice = true;
+    } else if (founder === true) {
+      const places = await getFounderPlaces();
+      if (places.remaining <= 0) {
+        return NextResponse.json({ error: "Les places au tarif fondateur sont toutes prises. Le tarif plein s'applique." }, { status: 409 });
+      }
+      founderPrice = true;
+    }
   }
 
   const now = new Date();
@@ -73,10 +89,10 @@ export async function POST(req: NextRequest) {
   const sub = existing
     ? await prisma.subscription.update({
         where: { institutionId: institution.id },
-        data: { plan, status: "PENDING_PAYMENT", startDate, endDate, jobsAddonPacks: 0, jobOffersAddonPacks: jobOffersAddonPacks ?? 0, exemptFromVAT: exemptFromVAT ?? false, paymentReference: paymentRef },
+        data: { plan, status: "PENDING_PAYMENT", startDate, endDate, jobsAddonPacks: 0, jobOffersAddonPacks: jobOffersAddonPacks ?? 0, exemptFromVAT: exemptFromVAT ?? false, founderPrice, paymentReference: paymentRef },
       })
     : await prisma.subscription.create({
-        data: { institutionId: institution.id, plan, status: "PENDING_PAYMENT", startDate, endDate, paymentReference: paymentRef, jobsAddonPacks: 0, jobOffersAddonPacks: jobOffersAddonPacks ?? 0, exemptFromVAT: exemptFromVAT ?? false },
+        data: { institutionId: institution.id, plan, status: "PENDING_PAYMENT", startDate, endDate, paymentReference: paymentRef, jobsAddonPacks: 0, jobOffersAddonPacks: jobOffersAddonPacks ?? 0, exemptFromVAT: exemptFromVAT ?? false, founderPrice },
       });
 
   // Envoyer les emails
@@ -89,7 +105,7 @@ export async function POST(req: NextRequest) {
     if (institutionWithUser) {
       // Calculer le prix total pour l'email
       const planPrices: Record<string, number> = {
-        ANNUAL: institution.isFounder ? 75 : 120, // Institutions non scolaires: 120 € HT/an (75 € pour les fondatrices)
+        ANNUAL: founderPrice ? FOUNDER_ANNUAL_PRICE : FULL_ANNUAL_PRICE, // Institutions non scolaires: 120 € HT/an (75 € pour les fondatrices)
         SCHOOL: 100,    // Établissements scolaires: 100€ par année scolaire (10 mois)
       };
       const basPrice = planPrices[plan] || 0;
