@@ -16,6 +16,12 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Champs manquants" }, { status: 400 });
   }
 
+  // Sécurité : seuls les rôles publics peuvent être choisis à l'inscription (jamais ADMIN)
+  const PUBLIC_ROLES = ["STUDENT", "PROFESSIONAL", "INSTITUTION"];
+  if (!PUBLIC_ROLES.includes(role)) {
+    return NextResponse.json({ error: "Rôle invalide" }, { status: 400 });
+  }
+
   // Inscription réservée aux personnes de 18 ans ou avec l'accord d'un représentant légal (CGU)
   if (ageConfirmed !== true) {
     return NextResponse.json({ error: "Veuillez confirmer que vous avez 18 ans ou l'accord de votre représentant légal." }, { status: 400 });

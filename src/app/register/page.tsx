@@ -15,7 +15,10 @@ interface Province {
 function RegisterForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const defaultRole = searchParams.get("role") || "STUDENT";
+  // Seuls les rôles publics sont acceptés depuis l'URL ; EDUCATOR (lien des pages professionnelles) devient PROFESSIONAL
+  const PUBLIC_ROLES = ["STUDENT", "PROFESSIONAL", "INSTITUTION"];
+  const roleParam = searchParams.get("role");
+  const defaultRole = roleParam === "EDUCATOR" ? "PROFESSIONAL" : roleParam && PUBLIC_ROLES.includes(roleParam) ? roleParam : "STUDENT";
 
   const [role, setRole] = useState(defaultRole);
   const [name, setName] = useState("");
