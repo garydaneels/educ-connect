@@ -50,6 +50,7 @@ function base(content: string, title: string) {
       <tr><td style="padding:32px;">${content}</td></tr>
       <tr><td style="padding:16px 32px;border-top:1px solid #f0f0f0;background:#fafafa;">
         <p style="margin:0;font-size:12px;color:#a8a29e;">© 2026 Educ-Connect — Plateforme de stages en secteur social en Belgique francophone</p>
+        <p style="margin:8px 0 0;font-size:12px;color:#a8a29e;">Vous recevez ce message car vous avez un compte Educ-Connect. <a href="${BASE}/settings" style="color:#0369a1;">Gérer mes notifications</a></p>
       </td></tr>
     </table>
   </td></tr>
