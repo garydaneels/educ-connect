@@ -1,6 +1,12 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
+
+export const metadata: Metadata = {
+  title: "Administration",
+  robots: { index: false, follow: false },
+};
 
 // Contrôle côté serveur pour toutes les pages /admin/* : le code des pages n'est
 // jamais envoyé à un visiteur qui n'est pas administrateur.
