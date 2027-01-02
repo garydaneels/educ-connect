@@ -10,10 +10,15 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Trop de tentatives. Réessayez dans une heure." }, { status: 429 });
   }
 
-  const { name, email, password, role, institutionName, sector, address, commune } = await req.json();
+  const { name, email, password, role, institutionName, sector, address, commune, ageConfirmed } = await req.json();
 
   if (!name || !email || !password || !role) {
     return NextResponse.json({ error: "Champs manquants" }, { status: 400 });
+  }
+
+  // Inscription réservée aux personnes de 18 ans ou avec l'accord d'un représentant légal (CGU)
+  if (ageConfirmed !== true) {
+    return NextResponse.json({ error: "Veuillez confirmer que vous avez 18 ans ou l'accord de votre représentant légal." }, { status: 400 });
   }
 
   // Email validation

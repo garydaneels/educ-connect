@@ -49,7 +49,7 @@ export default function SettingsPage() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (newPass !== confirm) { setError("Les mots de passe ne correspondent pas."); return; }
-    if (newPass.length < 6) { setError("Minimum 6 caractères."); return; }
+    if (newPass.length < 8) { setError("Minimum 8 caractères."); return; }
     setLoading(true);
     setError("");
     setSuccess(false);
@@ -182,7 +182,7 @@ export default function SettingsPage() {
         {/* Changer le mot de passe */}
         <div className="bg-white rounded-2xl border border-stone-100 shadow-sm p-6">
           <h2 className="text-base font-medium text-stone-900 mb-1">Changer le mot de passe</h2>
-          <p className="text-sm text-stone-500 mb-5">Choisissez un mot de passe sécurisé d'au moins 6 caractères.</p>
+          <p className="text-sm text-stone-500 mb-5">Choisissez un mot de passe sécurisé d'au moins 8 caractères.</p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
@@ -193,13 +193,13 @@ export default function SettingsPage() {
             </div>
             <div>
               <label className="block text-sm font-medium text-stone-700 mb-1.5">Nouveau mot de passe</label>
-              <input type="password" required minLength={6} value={newPass} onChange={e => setNewPass(e.target.value)}
-                placeholder="Minimum 6 caractères"
+              <input type="password" required minLength={8} value={newPass} onChange={e => setNewPass(e.target.value)}
+                placeholder="Minimum 8 caractères"
                 className="w-full border border-stone-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-300 text-stone-900" />
             </div>
             <div>
               <label className="block text-sm font-medium text-stone-700 mb-1.5">Confirmer le nouveau mot de passe</label>
-              <input type="password" required minLength={6} value={confirm} onChange={e => setConfirm(e.target.value)}
+              <input type="password" required minLength={8} value={confirm} onChange={e => setConfirm(e.target.value)}
                 placeholder="Répétez le mot de passe"
                 className={`w-full border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 transition text-stone-900 ${
                   confirm && confirm !== newPass ? "border-red-300 focus:ring-red-200" :

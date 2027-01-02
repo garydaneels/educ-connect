@@ -17,7 +17,7 @@ function ResetPasswordContent() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (password !== confirm) { setError("Les mots de passe ne correspondent pas."); return; }
-    if (password.length < 6) { setError("Minimum 6 caractères."); return; }
+    if (password.length < 8) { setError("Minimum 8 caractères."); return; }
     setLoading(true);
     setError("");
     const res = await fetch("/api/auth/reset-password", {
@@ -67,16 +67,16 @@ function ResetPasswordContent() {
         <div>
           <label className="block text-sm font-medium text-stone-700 mb-1.5">Nouveau mot de passe</label>
           <input
-            type="password" required minLength={6} value={password} onChange={e => setPassword(e.target.value)}
+            type="password" required minLength={8} value={password} onChange={e => setPassword(e.target.value)}
             autoFocus
-            placeholder="Minimum 6 caractères"
+            placeholder="Minimum 8 caractères"
             className="w-full border border-stone-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-300 text-stone-900"
           />
         </div>
         <div>
           <label className="block text-sm font-medium text-stone-700 mb-1.5">Confirmer le mot de passe</label>
           <input
-            type="password" required minLength={6} value={confirm} onChange={e => setConfirm(e.target.value)}
+            type="password" required minLength={8} value={confirm} onChange={e => setConfirm(e.target.value)}
             placeholder="Répétez le mot de passe"
             className={`w-full border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 transition text-stone-900 ${
               confirm && confirm !== password ? "border-red-300 focus:ring-red-200" :

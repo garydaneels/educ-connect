@@ -180,7 +180,7 @@ function ProfileContent() {
 
   async function handleChangeCode() {
     if (newCode !== confirmCode) { setCodeMsg({ type: "err", text: "Les codes ne correspondent pas" }); return; }
-    if (newCode.length < 6) { setCodeMsg({ type: "err", text: "Le nouveau code doit faire au moins 6 caractères" }); return; }
+    if (newCode.length < 8) { setCodeMsg({ type: "err", text: "Le nouveau code doit faire au moins 8 caractères" }); return; }
     setCodeLoading(true);
     setCodeMsg(null);
     const res = await fetch("/api/settings/password", {
@@ -580,7 +580,7 @@ function ProfileContent() {
                   <div>
                     <label className="block text-xs font-medium text-stone-500 mb-1.5">Nouveau code</label>
                     <input type="password" value={newCode} onChange={e => setNewCode(e.target.value)}
-                      placeholder="min. 6 caractères"
+                      placeholder="min. 8 caractères"
                       className="w-full border border-stone-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-stone-400" />
                   </div>
                   <div>

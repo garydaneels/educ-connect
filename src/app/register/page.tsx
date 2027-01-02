@@ -1,4 +1,5 @@
 "use client";
+import { PasswordInput } from "@/components/PasswordInput";
 import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -72,6 +73,8 @@ function RegisterForm() {
     }
   }, [province, provinces]);
 
+  const [ageConfirmed, setAgeConfirmed] = useState(false);
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
@@ -85,7 +88,7 @@ function RegisterForm() {
     const res = await fetch("/api/register", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, email, password, role, institutionName, sector, address, commune }),
+      body: JSON.stringify({ name, email, password, role, institutionName, sector, address, commune, ageConfirmed }),
     });
 
     if (!res.ok) {
@@ -238,21 +241,21 @@ function RegisterForm() {
             {/* Mot de passe */}
             <div>
               <label className="block text-sm font-medium text-stone-700 mb-1.5">Mot de passe</label>
-              <input
-                type="password" required minLength={6} value={password}
+              <PasswordInput
+                required minLength={8} value={password}
                 onChange={e => setPassword(e.target.value)}
                 className={`w-full border border-stone-200 rounded-xl px-4 py-2.5 text-sm text-stone-900 focus:outline-none focus:ring-2 transition ${
                   role === "INSTITUTION" ? "focus:ring-sky-300" : role === "EDUCATOR" ? "focus:ring-green-300" : "focus:ring-orange-300"
                 }`}
-                placeholder="Minimum 6 caractères"
+                placeholder="Minimum 8 caractères, avec une majuscule, une minuscule et un chiffre"
               />
             </div>
 
             {/* Confirmation mot de passe */}
             <div>
               <label className="block text-sm font-medium text-stone-700 mb-1.5">Confirmer le mot de passe</label>
-              <input
-                type="password" required minLength={6} value={confirmPassword}
+              <PasswordInput
+                required minLength={8} value={confirmPassword}
                 onChange={e => setConfirmPassword(e.target.value)}
                 className={`w-full border rounded-xl px-4 py-2.5 text-sm text-stone-900 focus:outline-none focus:ring-2 transition ${
                   confirmPassword && confirmPassword !== password
@@ -277,8 +280,13 @@ function RegisterForm() {
               </div>
             )}
 
+            <label className="flex items-start gap-3 text-sm text-stone-700 cursor-pointer">
+              <input type="checkbox" required checked={ageConfirmed} onChange={e => setAgeConfirmed(e.target.checked)} className="mt-1 h-4 w-4" />
+              <span>J&apos;ai 18 ans ou l&apos;accord de mon représentant légal.</span>
+            </label>
+
             <button
-              type="submit" disabled={loading || (!!confirmPassword && confirmPassword !== password)}
+              type="submit" disabled={loading || !ageConfirmed || (!!confirmPassword && confirmPassword !== password)}
               className={`w-full text-white h-11 rounded-xl font-medium transition-colors mt-2 disabled:opacity-50 ${
                 role === "INSTITUTION" ? "bg-sky-600 hover:bg-sky-700" : role === "EDUCATOR" ? "bg-green-600 hover:bg-green-700" : "bg-orange-500 hover:bg-orange-600"
               }`}
@@ -286,6 +294,12 @@ function RegisterForm() {
               {loading ? "Inscription…" : "Créer mon compte"}
             </button>
           </form>
+
+          <p className="text-center text-xs mt-3 text-stone-500">
+            Vos données servent uniquement à la mise en relation avec les institutions et ne sont pas vendues. Consultez la{" "}
+            <Link href="/politique-confidentialite" className="text-orange-600 hover:underline">politique de confidentialité</Link> et les{" "}
+            <Link href="/cgu" className="text-orange-600 hover:underline">conditions générales d&apos;utilisation</Link>.
+          </p>
 
           <p className="text-center text-sm mt-5 text-stone-500">
             Déjà un compte ?{" "}

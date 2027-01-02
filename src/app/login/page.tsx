@@ -1,4 +1,5 @@
 "use client";
+import { PasswordInput } from "@/components/PasswordInput";
 import { useState } from "react";
 import { signIn, getSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
@@ -87,8 +88,7 @@ export default function LoginPage() {
                       Code oublié ?
                     </button>
                   </div>
-                  <input
-                    type="password"
+                  <PasswordInput
                     required
                     value={password}
                     onChange={e => setPassword(e.target.value)}

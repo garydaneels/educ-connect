@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     default: "Educ-Connect – Stages en secteur social en Belgique francophone",
     template: "%s | Educ-Connect",
   },
-  description: "La plateforme qui connecte les étudiants en éducation spécialisée avec les institutions sociales de Belgique francophone. Trouvez votre stage AESI, BESI ou MESI facilement.",
+  description: "Stages et emplois pour les étudiant.es et les éducateur.rices en éducation spécialisée. Trouvez une institution sociale en Belgique francophone.",
   keywords: ["stage éducation spécialisée", "stage secteur social Belgique", "AESI stage", "BESI stage", "institutions sociales Belgique", "stage Wallonie", "stage Bruxelles", "éducateur spécialisé stage"],
   alternates: {
     canonical: "https://educ-connect.be",

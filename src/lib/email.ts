@@ -28,7 +28,7 @@ function escapeHtml(s: string): string {
     .replace(/'/g, "&#39;");
 }
 
-const FROM = process.env.EMAIL_FROM || "noreply@educ-connect.be";
+const FROM = process.env.EMAIL_FROM || "Educ-Connect <noreply@educ-connect.be>";
 const ADMIN = process.env.ADMIN_EMAIL || "admin@educ-connect.be";
 const BASE = process.env.NEXTAUTH_URL || "http://localhost:3000";
 if (process.env.NODE_ENV === "production" && (!process.env.NEXTAUTH_URL || process.env.NEXTAUTH_URL.includes("localhost"))) {
