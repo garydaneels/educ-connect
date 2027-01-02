@@ -3,7 +3,6 @@ import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { CookieBanner } from "@/components/CookieBanner";
 import { Analytics } from "@vercel/analytics/react";
-import { AdsenseScript } from "@/components/AdsenseScript";
 import { Lexend } from "next/font/google";
 
 const lexend = Lexend({ subsets: ["latin"], variable: "--font-lexend" });
@@ -75,7 +74,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <AdsenseScript />
         <Providers>{children}</Providers>
         <CookieBanner />
         <Analytics />

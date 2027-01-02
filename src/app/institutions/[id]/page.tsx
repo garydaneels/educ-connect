@@ -4,7 +4,6 @@ import { useSession } from "next-auth/react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
-import { AdSlot } from "@/components/AdSlot";
 import { PUBLIC_TYPES, HEBERGEMENTS, ORGANISMES, SECTEUR_EMOJI } from "@/lib/constants";
 
 interface Slot {
@@ -258,9 +257,6 @@ export default function InstitutionDetailPage() {
                 </div>
               )}
             </div>
-
-            {/* Publicité */}
-            <AdSlot slotId="5566778899" format="rectangle" className="min-h-[250px]" />
           </div>
         </div>
       </main>

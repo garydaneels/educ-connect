@@ -32,6 +32,16 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      {
+        source: "/(.*)",
+        has: [{ type: "host", value: "www.educ-connect.be" }],
+        destination: "https://educ-connect.be/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin/", "/api/", "/student/", "/institution/"],
       },
     ],
-    sitemap: "https://educonnect.be/sitemap.xml",
+    sitemap: "https://educ-connect.be/sitemap.xml",
   };
 }

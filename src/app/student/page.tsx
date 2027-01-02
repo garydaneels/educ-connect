@@ -6,7 +6,6 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import { Navbar } from "@/components/Navbar";
 import { OnboardingBanner } from "@/components/OnboardingBanner";
-import { AdSlot } from "@/components/AdSlot";
 import { Pagination } from "@/components/Pagination";
 import { PUBLIC_TYPES, HEBERGEMENTS, ORGANISMES, SECTEUR_EMOJI } from "@/lib/constants";
 
@@ -559,11 +558,6 @@ export default function StudentPage() {
             })}
           </div>
         ) : null}
-
-        {/* Publicité */}
-        {!loading && institutions.length > 0 && (
-          <AdSlot slotId="1234567890" format="horizontal" className="mt-8 min-h-[90px]" />
-        )}
 
         {/* Pagination */}
         {!loading && viewMode === "list" && (

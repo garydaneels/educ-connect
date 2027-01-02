@@ -19,7 +19,7 @@ export default function PolitiqueConfidentialitePage() {
 
       <main className="flex-1 max-w-3xl mx-auto px-5 py-12 w-full">
         <h1 className="text-3xl font-medium text-stone-900 mb-2">Politique de confidentialité</h1>
-        <p className="text-sm text-stone-500 mb-10">Dernière mise à jour : juillet 2026</p>
+        <p className="text-sm text-stone-500 mb-10">Dernière mise à jour : janvier 2027</p>
 
         <div className="space-y-8 text-stone-800 leading-relaxed">
 
@@ -92,20 +92,19 @@ export default function PolitiqueConfidentialitePage() {
             </p>
             <ul className="list-disc pl-5 space-y-1 text-stone-700">
               <li>Les institutions auxquelles vous postulez (nom, profil, CV, lettre de motivation)</li>
-              <li>Des prestataires techniques (hébergement, base de données, envoi d'emails, suivi des erreurs), soumis à des obligations de confidentialité</li>
+              <li>Des prestataires techniques (hébergement, base de données, envoi d'emails, suivi des erreurs, mesure d&apos;audience), soumis à des obligations de confidentialité</li>
             </ul>
           </section>
 
           <section>
-            <h2 className="text-lg font-medium text-stone-900 mb-3">7. Cookies</h2>
+            <h2 className="text-lg font-medium text-stone-900 mb-3">7. Cookies et mesure d&apos;audience</h2>
             <p className="mb-2">Educ-Connect utilise uniquement des cookies essentiels :</p>
             <ul className="list-disc pl-5 space-y-1 text-stone-700">
               <li><strong>Cookie de session</strong> : maintient votre connexion (supprimé à la fermeture du navigateur)</li>
               <li><strong>Préférences locales</strong> : bannières ignorées, choix d'affichage (stockés dans votre navigateur uniquement)</li>
             </ul>
             <p className="mt-2">
-              <strong>Google AdSense</strong> (publicité) : ses cookies ne sont déposés qu'après votre acceptation dans la bannière.
-              Refuser ne bloque pas l'accès à la plateforme.
+              <strong>Mesure d&apos;audience</strong> : le site utilise Vercel Web Analytics, un outil de statistiques de fréquentation. Il ne dépose aucun cookie et n&apos;utilise pas le stockage local de votre navigateur. Il est fourni par Vercel Inc.
             </p>
           </section>
 

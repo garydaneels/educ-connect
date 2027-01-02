@@ -6,7 +6,6 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { OnboardingBanner } from "@/components/OnboardingBanner";
-import { AdSlot } from "@/components/AdSlot";
 
 interface Institution {
   id: string;
@@ -71,8 +70,6 @@ function InstitutionPageContent() {
 
         {/* ── Sidebar ── */}
         <aside className="lg:w-72 lg:flex-shrink-0 p-4 lg:p-5 flex flex-col gap-3 lg:gap-4 border-b lg:border-b-0 lg:border-r border-stone-100 bg-white/40 backdrop-blur-sm lg:overflow-y-auto lg:max-h-[calc(100vh-56px)]">
-
-          <AdSlot slotId="1122334455" format="rectangle" className="min-h-[250px]" />
 
           <div className="bg-white rounded-2xl border border-stone-100 shadow-sm p-5">
             <p className="text-xs font-medium text-stone-400 uppercase tracking-wide mb-3">Statistiques</p>

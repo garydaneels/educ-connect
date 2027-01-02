@@ -1,7 +1,6 @@
 "use client";
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
-import { AdSlot } from "@/components/AdSlot";
 
 interface JobOffer {
   id: string;
@@ -273,8 +272,6 @@ export default function EmploiClient({ defaultContractTypes }: { defaultContract
           </div>
         )}
       </div>
-
-      <AdSlot slotId="1122334466" format="horizontal" className="mb-6 min-h-[90px]" />
 
       {loading ? (
         <div className="text-center py-20 text-stone-400">

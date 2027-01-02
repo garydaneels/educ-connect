@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { Navbar } from "@/components/Navbar";
-import { AdSlot } from "@/components/AdSlot";
 import { Pagination } from "@/components/Pagination";
 
 const MapView = dynamic(() => import("@/components/MapView"), { ssr: false });
@@ -268,9 +267,6 @@ export default function ProfessionalJobsPage() {
             </div>
           </div>
         </div>
-
-        {/* Publicité */}
-        <AdSlot slotId="0987654321" format="horizontal" className="mb-6 min-h-[90px]" />
 
         {/* Résultats */}
         {loading ? (
